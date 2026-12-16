@@ -579,6 +579,12 @@ export function Storefront({
 
   return (
     <main className="min-h-screen bg-paper text-ink">
+      {/* Single descriptive H1 for SEO (visually hidden; the hero carousel is
+          the visual headline). Keeps one keyword-rich page heading. */}
+      <h1 className="sr-only">
+        Shopyacu — Online Store &amp; Marketplace in Kigali. Shop home, kitchen, bathroom,
+        fitness, office, and outdoor products with WhatsApp pay-on-delivery across Rwanda.
+      </h1>
       <header className="sticky top-0 z-30 border-b border-ink/10 bg-white shadow-sm">
         <div className="bg-ink px-4 py-2 text-center text-xs font-semibold tracking-wide text-white/80">
           Orders confirmed on WhatsApp <span className="text-accent">{whatsappDisplay}</span>
@@ -739,7 +745,7 @@ export function Storefront({
                     <span className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/80 to-transparent sm:hidden" />
                     <div className="relative flex min-h-[340px] flex-col justify-end gap-3 p-6 sm:min-h-[400px] sm:max-w-lg sm:justify-center sm:p-10">
                       <span className="w-fit rounded-md bg-accent px-3 py-1 text-xs font-black uppercase tracking-[0.14em] text-ink">Flash sale &#9889;</span>
-                      <h1 className="max-w-md font-display text-2xl font-black leading-tight drop-shadow-sm sm:text-4xl">{product.name}</h1>
+                      <p className="max-w-md font-display text-2xl font-black leading-tight drop-shadow-sm sm:text-4xl">{product.name}</p>
                       <div className="flex flex-wrap items-baseline gap-3">
                         <span className="rounded-lg bg-white px-3 py-1.5 font-display text-xl font-black text-ink sm:text-2xl">{formatPrice(product.price)}</span>
                         <span className="text-sm font-semibold text-white/65 line-through decoration-2 decoration-accent">{formatPrice(Math.round(product.price * 1.4))}</span>

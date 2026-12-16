@@ -3,6 +3,7 @@ import { SITE_URL } from "@/lib/seo";
 import { categoryPath, marketplaceCategories } from "@/lib/categories";
 import { getProducts } from "@/lib/product-store";
 import { getBlogPosts } from "@/lib/blog-store";
+import { getProductCollections } from "@/lib/collections-store";
 
 // Dynamic sitemap covering the homepage, the categories hub, every marketplace
 // category, every live product, the blog index, and every blog post. Submitted
@@ -55,5 +56,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // + blog routes so the sitemap never fails to build.
   }
 
-  return [...staticRoutes, ...categoryRoutes, ...blogRoutes, ...productRoutes];
+  let collectionRoutes: MetadataRoute.Sitemap = [];
+  try {
+    const collections = await getProductCollections();
+    collectionRoutes = collections.map((collection) => ({
+      url: `${SITE_URL}/collections/${collection.slug}`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.6,
+    }));
+  } catch {
+    // Collections are optional; skip them if the store is unavailable.
+  }
+
+  return [...staticRoutes, ...categoryRoutes, ...blogRoutes, ...productRoutes, ...collectionRoutes];
 }

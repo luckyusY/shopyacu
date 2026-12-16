@@ -101,6 +101,51 @@ export function organizationJsonLd() {
   };
 }
 
+/**
+ * Store / LocalBusiness JSON-LD — strengthens local SEO for "shop in Kigali"
+ * style searches with location, service area, contact, and price signals.
+ */
+export function storeJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "@id": `${SITE_URL}/#store`,
+    name: SITE_NAME,
+    url: SITE_URL,
+    image: absoluteUrl("/logo.png"),
+    logo: absoluteUrl("/logo.png"),
+    description: SITE_DESCRIPTION,
+    telephone: "+250789448107",
+    priceRange: "RWF",
+    currenciesAccepted: "RWF",
+    paymentAccepted: "Cash on delivery, Mobile Money",
+    sameAs: [SOCIAL_LINKS.instagram, SOCIAL_LINKS.whatsapp],
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Kigali",
+      addressRegion: "Kigali City",
+      addressCountry: "RW",
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: -1.9441,
+      longitude: 30.0619,
+    },
+    areaServed: [
+      { "@type": "City", name: "Kigali" },
+      { "@type": "Country", name: "Rwanda" },
+    ],
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        opens: "08:00",
+        closes: "21:00",
+      },
+    ],
+  };
+}
+
 /** WebSite JSON-LD with sitelinks search box. */
 export function websiteJsonLd() {
   return {

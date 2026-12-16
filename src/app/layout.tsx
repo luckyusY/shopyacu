@@ -14,6 +14,7 @@ import {
   buildOpenGraph,
   organizationJsonLd,
   websiteJsonLd,
+  storeJsonLd,
 } from "@/lib/seo";
 import "swiper/css";
 import "swiper/css/navigation";
@@ -118,6 +119,11 @@ export default function RootLayout({
           id="ld-website"
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd()) }}
+        />
+        <Script
+          id="ld-store"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(storeJsonLd()) }}
         />
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-M7CDRBWQL9"

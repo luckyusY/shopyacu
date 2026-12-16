@@ -8,6 +8,7 @@ import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { getProductCollectionBySlug, getProductCollections } from "@/lib/collections-store";
 import { getProducts } from "@/lib/product-store";
 import { whatsappLink } from "@/lib/whatsapp";
+import { absoluteUrl, buildOpenGraph, breadcrumbJsonLd } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -22,9 +23,17 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   if (!collection) return { title: "Collection not found | Shopyacu" };
 
+  const path = `/collections/${collection.slug}`;
+  const title = `${collection.title} | Shopyacu`;
+  const description =
+    collection.description ||
+    `Browse ${collection.title} on Shopyacu — order on WhatsApp with pay-on-delivery in Kigali, Rwanda.`;
+
   return {
-    title: `${collection.title} | Shopyacu`,
-    description: collection.description || `Browse ${collection.title} on Shopyacu.`,
+    title,
+    description,
+    alternates: { canonical: absoluteUrl(path) },
+    ...buildOpenGraph({ title, description, path }),
   };
 }
 
@@ -45,8 +54,27 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
   const cover = collectionProducts[0]?.image || "/logo.png";
   const message = `Hello Shopyacu, I am interested in this product group: ${collection.title}. Can you help me order?`;
 
+  const breadcrumb = breadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: collection.title, path: `/collections/${collection.slug}` },
+  ]);
+  const itemList = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: collection.title,
+    numberOfItems: collectionProducts.length,
+    itemListElement: collectionProducts.slice(0, 30).map((product, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      url: absoluteUrl(`/products/${product.slug}`),
+      name: product.name,
+    })),
+  };
+
   return (
     <main className="min-h-screen bg-paper text-ink">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemList) }} />
       <header className="border-b border-ink/10 bg-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:px-8">
           <Link href="/" className="inline-flex items-center">
