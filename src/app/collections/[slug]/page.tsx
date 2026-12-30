@@ -21,10 +21,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const collection = await getProductCollectionBySlug(slug);
 
-  if (!collection) return { title: "Collection not found | Shopyacu" };
+  if (!collection) return { title: "Collection not found" };
 
   const path = `/collections/${collection.slug}`;
-  const title = `${collection.title} | Shopyacu`;
+  const title = collection.title;
   const description =
     collection.description ||
     `Browse ${collection.title} on Shopyacu — order on WhatsApp with pay-on-delivery in Kigali, Rwanda.`;

@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { courses } from "./src/lib/courses";
 
 // PostHog ingestion endpoints (default to the US cloud). EU projects can
 // override via POSTHOG_HOST / POSTHOG_ASSET_HOST env vars at build time.
@@ -20,6 +21,14 @@ const nextConfig: NextConfig = {
         hostname: "images.unsplash.com",
       },
     ],
+  },
+  // Courses used to live under /products; keep one URL per course for Google.
+  async redirects() {
+    return courses.map(({ slug }) => ({
+      source: `/products/${slug}`,
+      destination: `/courses/${slug}`,
+      permanent: true,
+    }));
   },
   // Reverse-proxy PostHog through our own domain so ad-blockers don't drop
   // analytics/session-replay traffic. The client points at "/ingest".

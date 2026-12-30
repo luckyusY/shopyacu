@@ -7,6 +7,13 @@ import {
   getRelatedPostsFrom,
   type BlogPost,
 } from "@/lib/blog";
+import { serviceGuides } from "@/lib/service-guides";
+
+/** Service guides ship with the code; a database post with the same slug wins. */
+function withGuides(posts: BlogPost[]) {
+  const slugs = new Set(posts.map((post) => post.slug));
+  return sortPostsByDate([...serviceGuides.filter((guide) => !slugs.has(guide.slug)), ...posts]);
+}
 
 const databaseName = "shopyacu";
 const collectionName = "blogPosts";
@@ -36,9 +43,9 @@ export async function getBlogPosts(): Promise<BlogPost[]> {
     const posts = docs
       .map(serialize)
       .filter((post): post is BlogPost => Boolean(post));
-    return sortPostsByDate(posts.length > 0 ? posts : fallbackPosts);
+    return withGuides(posts.length > 0 ? posts : fallbackPosts);
   } catch {
-    return sortPostsByDate(fallbackPosts);
+    return withGuides(fallbackPosts);
   }
 }
 
@@ -50,7 +57,7 @@ export async function getBlogPost(slug: string): Promise<BlogPost | undefined> {
   } catch {
     // fall through to bundled posts
   }
-  return fallbackPosts.find((post) => post.slug === slug);
+  return [...serviceGuides, ...fallbackPosts].find((post) => post.slug === slug);
 }
 
 export async function getRelatedPosts(slug: string, limit = 3): Promise<BlogPost[]> {

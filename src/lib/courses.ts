@@ -147,3 +147,8 @@ export const courses: Course[] = [
 export function getCourse(slug: string) {
   return courses.find((course) => course.slug === slug);
 }
+
+/** Courses live at /courses/<slug>; everything else is a normal product page. */
+export function productPath(slug: string) {
+  return getCourse(slug) ? `/courses/${slug}` : `/products/${slug}`;
+}

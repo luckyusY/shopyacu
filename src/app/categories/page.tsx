@@ -3,6 +3,7 @@ import Link from "next/link";
 import { categoryPath, getCategoryShowcase } from "@/lib/categories";
 import { getHiddenCategories } from "@/lib/category-visibility";
 import { getProducts } from "@/lib/product-store";
+import { buildOpenGraph, canonical } from "@/lib/seo";
 import { whatsappLink } from "@/lib/whatsapp";
 import { Logo } from "@/components/Logo";
 import { WhatsAppLink } from "@/components/WhatsAppLink";
@@ -10,9 +11,14 @@ import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
 export const dynamic = "force-dynamic";
 
+const description =
+  "Browse Shopyacu marketplace categories including home, cars, weddings, jobs, scholarships, pets, and services.";
+
 export const metadata = {
-  title: "Shop Categories | Shopyacu",
-  description: "Browse Shopyacu marketplace categories including home, cars, weddings, jobs, scholarships, pets, and services.",
+  title: "Shop Categories",
+  description,
+  alternates: canonical("/categories"),
+  ...buildOpenGraph({ title: "Shop Categories", description, path: "/categories" }),
 };
 
 export default async function CategoriesPage() {

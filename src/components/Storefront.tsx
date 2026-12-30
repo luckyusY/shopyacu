@@ -7,6 +7,7 @@ import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } 
 import { A11y, Autoplay, Keyboard, Navigation, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { categoryPath, getCategoryShowcase, marketplaceCategories, type MarketplaceCategory } from "@/lib/categories";
+import { courses, productPath } from "@/lib/courses";
 import { formatPrice, getCategories, type Product, type ProductMedia } from "@/lib/products";
 import { whatsappDisplay, whatsappLink } from "@/lib/whatsapp";
 import { ProductCard, StarRow, productSignals } from "@/components/ProductCard";
@@ -590,9 +591,9 @@ export function Storefront({
           Orders confirmed on WhatsApp <span className="text-accent">{whatsappDisplay}</span>
         </div>
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
-          <Link href="/" className="flex items-center gap-2 text-ink">
+          <Link href="/" className="flex shrink-0 items-center gap-2 text-ink">
             <Logo priority imgClassName="h-[40px] w-[128px] object-contain sm:h-9 sm:w-auto" />
-            <span className="hidden text-[11px] font-bold uppercase tracking-[0.18em] text-ink/55 sm:inline">store</span>
+            <span className="hidden text-[11px] font-bold uppercase tracking-[0.18em] text-ink/55 min-[1400px]:inline">store</span>
           </Link>
           <form onSubmit={submitSearch} className="hidden min-w-[280px] flex-1 items-center rounded-full border border-ink/10 bg-surface p-1 shadow-sm lg:flex xl:max-w-lg">
             <input
@@ -606,13 +607,13 @@ export function Storefront({
               Search
             </button>
           </form>
-          <nav className="hidden items-center gap-6 text-sm font-bold text-ink/75 md:flex">
+          <nav className="hidden items-center gap-4 whitespace-nowrap text-sm font-bold text-ink/75 md:flex xl:gap-5">
             <a className="transition hover:text-accent" href="#categories">Categories</a>
-            <a className="transition hover:text-accent" href="#products">Products</a>
+            <a className="hidden transition hover:text-accent xl:inline" href="#products">Products</a>
             <Link className="transition hover:text-accent" href="/courses">Courses</Link>
-            <a className="transition hover:text-accent" href="#delivery">How it works</a>
-            <Link className="transition hover:text-accent" href="/blog">Blog</Link>
-            <a className="transition hover:text-accent" href="#contact">Contact</a>
+            <Link className="transition hover:text-accent" href="/website-design">Website design</Link>
+            <Link className="hidden transition hover:text-accent xl:inline" href="/blog">Blog</Link>
+            <a className="hidden transition hover:text-accent xl:inline" href="#contact">Contact</a>
           </nav>
           <div className="flex items-center gap-2">
             <a
@@ -665,6 +666,7 @@ export function Storefront({
               ["Categories", "#categories"],
               ["Products", "#products"],
               ["Courses", "/courses"],
+              ["Website design", "/website-design"],
               ["How it works", "#delivery"],
               ["Blog", "/blog"],
               ["Contact", "#contact"],
@@ -752,7 +754,7 @@ export function Storefront({
                       </div>
                       <span className="text-xs font-bold uppercase tracking-[0.14em] text-accent">Limited stock &middot; Local delivery &middot; WhatsApp checkout</span>
                       <div className="mt-1 flex flex-wrap gap-2">
-                        <Link href={`/products/${product.slug}`} className="rounded-full bg-accent px-5 py-2.5 text-sm font-bold text-ink transition hover:bg-accent/85">
+                        <Link href={productPath(product.slug)} className="rounded-full bg-accent px-5 py-2.5 text-sm font-bold text-ink transition hover:bg-accent/85">
                           Shop now
                         </Link>
                         <button
@@ -1142,7 +1144,7 @@ export function Storefront({
                     >
                       {media.map((item, index) => (
                         <SwiperSlide key={item.url}>
-                          <Link href={`/products/${product.slug}`} className="block h-full">
+                          <Link href={productPath(product.slug)} className="block h-full">
                             {item.type === "video" ? (
                               <video
                                 src={item.url}
@@ -1171,7 +1173,7 @@ export function Storefront({
                   </div>
                   <div className="p-3 sm:p-4">
                     <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted sm:text-xs sm:tracking-[0.18em]">{product.category}</p>
-                    <Link href={`/products/${product.slug}`} className="mt-1.5 block min-h-10 text-sm font-semibold leading-5 text-ink hover:text-ink/70 sm:mt-2 sm:min-h-12 sm:text-base sm:leading-6">
+                    <Link href={productPath(product.slug)} className="mt-1.5 block min-h-10 text-sm font-semibold leading-5 text-ink hover:text-ink/70 sm:mt-2 sm:min-h-12 sm:text-base sm:leading-6">
                       {product.name}
                     </Link>
                     <p className="mt-2 font-display text-lg font-bold text-ink sm:mt-3 sm:text-xl">{formatPrice(product.price)}</p>
@@ -1229,6 +1231,10 @@ export function Storefront({
           <p className="mt-3 max-w-xl">Home, kitchen, bathroom, office, fitness, and outdoor essentials for everyday use in Kigali. Order on WhatsApp with pay-on-delivery.</p>
           <nav className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-ink/70">
             <Link href="/categories" className="transition hover:text-accent">Categories</Link>
+            {courses.map((course) => (
+              <Link key={course.slug} href={`/courses/${course.slug}`} className="transition hover:text-accent">{course.title}</Link>
+            ))}
+            <Link href="/website-design" className="transition hover:text-accent">Website design</Link>
             <Link href="/blog" className="transition hover:text-accent">Blog</Link>
             <a href="#products" className="transition hover:text-accent">Products</a>
             <a href="#delivery" className="transition hover:text-accent">How it works</a>

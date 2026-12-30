@@ -36,6 +36,8 @@ export type BlogPost = {
   featuredProductSlugs: string[];
   sections: BlogSection[];
   faqs: BlogFaq[];
+  /** Replaces the default pay-on-delivery ending on service articles. */
+  cta?: { title: string; text: string; label: string; href: string; message: string };
 };
 
 const AUTHOR = "The Shopyacu Team";

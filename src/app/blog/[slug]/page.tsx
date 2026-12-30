@@ -269,18 +269,23 @@ export default async function BlogPostPage({
         ) : null}
 
         <div className="mt-12 rounded-[1.6rem] bg-ink p-6 text-white shadow-xl sm:p-8">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-accent">No prepayment</p>
-          <h2 className="mt-2 font-display text-2xl font-bold sm:text-3xl">Ready to order? Pay on delivery.</h2>
+          {post.cta ? null : <p className="text-xs font-bold uppercase tracking-[0.18em] text-accent">No prepayment</p>}
+          <h2 className="mt-2 font-display text-2xl font-bold sm:text-3xl">{post.cta?.title ?? "Ready to order? Pay on delivery."}</h2>
           <p className="mt-3 text-sm font-medium leading-7 text-white/70">
-            Message a real person on WhatsApp. We confirm the price, colour, and delivery time, and you pay only when it reaches you (WISHYURA BIKUGEZEHO).
+            {post.cta?.text ?? "Message a real person on WhatsApp. We confirm the price, colour, and delivery time, and you pay only when it reaches you (WISHYURA BIKUGEZEHO)."}
           </p>
+          {post.cta ? (
+            <Link href={post.cta.href} className="mr-3 mt-5 inline-flex rounded-full bg-white px-7 py-4 text-sm font-bold text-ink transition hover:bg-accent">
+              {post.cta.label}
+            </Link>
+          ) : null}
           <WhatsAppLink
-            href={whatsappLink(`Hello Shopyacu, I read "${post.title}" and I want to order. Can you help me?`)}
+            href={whatsappLink(post.cta?.message ?? `Hello Shopyacu, I read "${post.title}" and I want to order. Can you help me?`)}
             track={{ source: "blog" }}
             className="mt-5 inline-flex items-center gap-2 rounded-full bg-accent px-7 py-4 text-sm font-bold text-ink transition hover:bg-white"
           >
             <WhatsAppIcon className="h-5 w-5" />
-            Order on WhatsApp
+            {post.cta ? "Ask on WhatsApp" : "Order on WhatsApp"}
           </WhatsAppLink>
         </div>
       </article>

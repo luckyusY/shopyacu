@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
+import { productPath } from "@/lib/courses";
 import { formatPrice, type Product } from "@/lib/products";
 import { whatsappLink } from "@/lib/whatsapp";
 import { trackEvent } from "@/lib/track-client";
@@ -87,7 +88,7 @@ export function ProductCard({
   const askHref = whatsappLink(
     `Hello Shopyacu, I want to ask about ${product.name} (${formatPrice(product.price)}). Is it available?`,
   );
-  const href = productHref || `/products/${product.slug}`;
+  const href = productHref || productPath(product.slug);
   const trackAsk = () =>
     trackEvent("inquiry", {
       slug: product.slug,
@@ -244,7 +245,7 @@ export function ProductCard({
             <ShareButton
               title={`${product.name} | Shopyacu`}
               text={`Check out ${product.name} on Shopyacu for ${formatPrice(product.price)}.`}
-              path={`/products/${product.slug}`}
+              path={productPath(product.slug)}
               className="flex h-9 w-full items-center justify-center rounded-full border border-ink/15 bg-white px-3 text-center text-xs font-black text-ink transition hover:bg-ink hover:text-white"
             />
           </div>
@@ -267,7 +268,7 @@ export function ProductCard({
             <ShareButton
               title={`${product.name} | Shopyacu`}
               text={`Check out ${product.name} on Shopyacu for ${formatPrice(product.price)}.`}
-              path={`/products/${product.slug}`}
+              path={productPath(product.slug)}
               className="flex h-9 w-full items-center justify-center rounded-full border border-ink/15 bg-white px-3 text-center text-xs font-black text-ink transition hover:bg-ink hover:text-white"
             />
           </div>

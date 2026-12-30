@@ -177,3 +177,39 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
     })),
   };
 }
+
+type ServiceLdInput = { name: string; description: string; path: string };
+
+const providerLd = { "@type": "Organization", name: SITE_NAME, url: SITE_URL };
+
+/** Course JSON-LD for a course landing page. */
+export function courseJsonLd({ name, description, path, image, price, teaches }: ServiceLdInput & { image: string; price: number; teaches: string[] }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    name,
+    description,
+    url: absoluteUrl(path),
+    image: absoluteUrl(image),
+    teaches,
+    provider: providerLd,
+    offers: { "@type": "Offer", category: "Paid", price, priceCurrency: "RWF", url: absoluteUrl(path) },
+  };
+}
+
+/** Service JSON-LD for a service offered across Rwanda. */
+export function serviceJsonLd({ name, description, path }: ServiceLdInput) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name,
+    serviceType: name,
+    description,
+    url: absoluteUrl(path),
+    provider: providerLd,
+    areaServed: [
+      { "@type": "City", name: "Kigali" },
+      { "@type": "Country", name: "Rwanda" },
+    ],
+  };
+}

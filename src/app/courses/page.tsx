@@ -1,20 +1,22 @@
 import Image from "next/image";
 import Link from "next/link";
+import { JsonLd } from "@/components/JsonLd";
 import { Logo } from "@/components/Logo";
+import { ServiceFooter } from "@/components/ServicePageParts";
 import { ShareActions } from "@/components/ShareActions";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { courses, coursePrice } from "@/lib/courses";
-import { buildOpenGraph, canonical } from "@/lib/seo";
+import { breadcrumbJsonLd, buildOpenGraph, canonical } from "@/lib/seo";
 import { formatPrice } from "@/lib/products";
 import { whatsappLink } from "@/lib/whatsapp";
 
 export const metadata = {
-  title: "Courses | Shopyacu",
-  description: "One-month Shopyacu learning courses in Excel, digital marketing, full stack development, and AI for RWF 200,000 per month.",
+  title: "Short Courses in Kigali: AI, Excel, Marketing, Web",
+  description: "One-month short courses in Kigali, Rwanda: AI training, Excel, digital marketing and web development. RWF 200,000 each. Register on WhatsApp.",
   alternates: canonical("/courses"),
   ...buildOpenGraph({
-    title: "Courses | Shopyacu",
-    description: "Practical one-month learning courses in Excel, digital marketing, full stack development, and AI.",
+    title: "Short Courses in Kigali | Shopyacu",
+    description: "One-month short courses in Kigali: AI training, Excel, digital marketing and web development.",
     path: "/courses",
     image: courses[0]?.image,
   }),
@@ -23,6 +25,7 @@ export const metadata = {
 export default function CoursesPage() {
   return (
     <main className="min-h-screen bg-paper text-ink">
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Courses", path: "/courses" }])} />
       <header className="border-b border-ink/10 bg-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:px-8">
           <Link href="/" className="inline-flex items-center">
@@ -46,7 +49,7 @@ export default function CoursesPage() {
         <div className="flex flex-col justify-center">
           <p className="text-sm font-black uppercase tracking-[0.2em] text-accent">Learning services</p>
           <h1 className="mt-3 font-display text-4xl font-bold leading-tight text-ink sm:text-5xl lg:text-6xl">
-            Practical courses for work, business, and digital skills.
+            Short courses in Kigali for work, business and digital skills.
           </h1>
           <p className="mt-5 max-w-2xl text-base font-medium leading-8 text-muted">
             Choose a one-month course, learn through weekly modules, and get practical skills you can use immediately.
@@ -64,7 +67,7 @@ export default function CoursesPage() {
           </div>
           <ShareActions
             compact
-            title="Courses | Shopyacu"
+            title="Short courses in Kigali | Shopyacu"
             text="Browse Shopyacu courses in Excel, digital marketing, full stack development, and AI."
             path="/courses"
             className="mt-5 max-w-xl"
@@ -73,9 +76,9 @@ export default function CoursesPage() {
 
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
           {courses.map((course) => (
-            <a
+            <Link
               key={course.slug}
-              href={`#${course.slug}`}
+              href={`/courses/${course.slug}`}
               className="group grid grid-cols-[86px_1fr] gap-3 rounded-2xl border border-ink/10 bg-white p-3 shadow-sm transition hover:border-accent hover:shadow-md"
             >
               <span className="relative h-24 overflow-hidden rounded-xl bg-surface">
@@ -86,7 +89,7 @@ export default function CoursesPage() {
                 <span className="mt-1 block text-sm font-semibold text-muted">{formatPrice(course.price)} / month</span>
                 <span className="mt-2 inline-flex rounded-full bg-accent px-3 py-1 text-xs font-black text-ink">View modules</span>
               </span>
-            </a>
+            </Link>
           ))}
         </div>
       </section>
@@ -123,18 +126,16 @@ export default function CoursesPage() {
                           <span className="rounded-full bg-ink px-3 py-1 text-xs font-black text-accent">{module.week}</span>
                           <h3 className="font-display text-lg font-bold text-ink">{module.title}</h3>
                         </div>
-                        <ul className="mt-3 grid gap-1.5 text-sm font-semibold leading-6 text-muted sm:grid-cols-2">
-                          {module.lessons.map((lesson) => (
-                            <li key={lesson} className="flex gap-2">
-                              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                              {lesson}
-                            </li>
-                          ))}
-                        </ul>
                       </div>
                     ))}
                   </div>
 
+                  <Link
+                    href={`/courses/${course.slug}`}
+                    className="mr-3 mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-full border border-ink/15 px-6 text-sm font-black text-ink transition hover:bg-ink hover:text-white sm:w-auto"
+                  >
+                    See the full {course.title}
+                  </Link>
                   <a
                     href={whatsappLink(`Hello Shopyacu, I want to register for ${course.title} at ${formatPrice(course.price)} per month.`)}
                     className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 text-sm font-black text-white transition hover:bg-[#1fb458] sm:w-auto"
@@ -148,6 +149,7 @@ export default function CoursesPage() {
           ))}
         </div>
       </section>
+      <ServiceFooter />
     </main>
   );
 }

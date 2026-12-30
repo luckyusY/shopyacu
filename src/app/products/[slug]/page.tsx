@@ -14,7 +14,7 @@ import { InstagramProfileCard } from "@/components/InstagramProfileCard";
 import { ShareActions } from "@/components/ShareActions";
 import { categoryPath, marketplaceCategories } from "@/lib/categories";
 import { getProductCollectionBySlug } from "@/lib/collections-store";
-import { getCourse, type Course } from "@/lib/courses";
+import { getCourse, productPath, type Course } from "@/lib/courses";
 import { getProductBySlug, getProducts } from "@/lib/product-store";
 import { formatPrice, products, type Product, type ProductMedia } from "@/lib/products";
 import { whatsappDisplay, whatsappLink } from "@/lib/whatsapp";
@@ -431,7 +431,7 @@ export default async function ProductPage({
             </div>
             <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
               {topRelated.map((item) => (
-                <Link key={item.slug} href={`/products/${item.slug}`} className="group overflow-hidden rounded-2xl border border-white/10 bg-white/10 p-2.5 transition hover:bg-white hover:text-ink sm:p-3">
+                <Link key={item.slug} href={productPath(item.slug)} className="group overflow-hidden rounded-2xl border border-white/10 bg-white/10 p-2.5 transition hover:bg-white hover:text-ink sm:p-3">
                   <Image src={item.image} alt={item.name} width={360} height={360} className="aspect-square w-full rounded-xl object-cover" />
                   <span className="mt-2 block min-h-10 text-xs font-bold leading-4 sm:mt-3 sm:text-sm sm:leading-5">{item.name}</span>
                   <span className="mt-1 block text-sm font-semibold text-accent group-hover:text-ink">{formatPrice(item.price)}</span>

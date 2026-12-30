@@ -1,8 +1,10 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/seo";
 import { categoryPath, marketplaceCategories } from "@/lib/categories";
+import { courses, getCourse } from "@/lib/courses";
 import { getProducts } from "@/lib/product-store";
 import { getBlogPosts } from "@/lib/blog-store";
+import { websiteSolutions } from "@/lib/website-solutions";
 import { getProductCollections } from "@/lib/collections-store";
 
 // Dynamic sitemap covering the homepage, the categories hub, every marketplace
@@ -17,6 +19,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/`, lastModified: now, changeFrequency: "daily", priority: 1 },
     { url: `${SITE_URL}/categories`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITE_URL}/courses`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
+    ...courses.map((course) => ({
+      url: `${SITE_URL}/courses/${course.slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+    })),
+    { url: `${SITE_URL}/website-design`, changeFrequency: "monthly", priority: 0.9 },
+    ...websiteSolutions.map((solution) => ({
+      url: `${SITE_URL}/website-design/${solution.slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
     { url: `${SITE_URL}/blog`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
   ];
 
@@ -45,7 +58,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let productRoutes: MetadataRoute.Sitemap = [];
   try {
     const products = await getProducts();
-    productRoutes = products.map((product) => ({
+    productRoutes = products.filter((product) => !getCourse(product.slug)).map((product) => ({
       url: `${SITE_URL}/products/${product.slug}`,
       lastModified: product.updatedAt ? new Date(product.updatedAt) : now,
       changeFrequency: "weekly",
