@@ -1,0 +1,56 @@
+import type { Answer } from "./types";
+
+export const washingMachine: Answer = {
+  slug: "washing-machine-shaking",
+  publishedAt: "2027-01-19",
+  title: "Why does my washing machine shake so much?",
+  metaTitle: "Washing Machine Shaking or Moving? What to Check First",
+  description: "A washing machine that shakes or walks is rarely broken. Check the transport bolts, the feet, the load and the floor, in this order, before you pay anyone.",
+  excerpt: "It is rarely broken. Four things to check yourself before you call a technician, and when rubber feet really help.",
+  answer: "Most of the time it doesn't stand level, the clothes sit on one side, or the transport bolts are still in the back of a new machine. Check those three before you call a technician or buy anything. A little shaking when the fast spin starts is normal.",
+  keywords: ["washing machine shaking", "washing machine moves when spinning", "washing machine feet pads Kigali", "washing machine noise"],
+  tag: "Home",
+  cover: { look: "labour", thing: "washer", time: "field" },
+  sections: [
+    { type: "p", text: "A machine that walks across the room is loud and a bit scary. Samsung, Bosch, LG and Whirlpool all give nearly the same list of causes, and you can check them yourself in half an hour. Unplug the machine first." },
+    { type: "table", head: ["What you see", "What it usually is", "What to do"], rows: [
+      ["A new machine shakes from the first wash", "The transport bolts are still inside", "Take them out at the back and keep them for the next time you move"],
+      ["It rocks when you push a corner", "The feet are not level", "Turn the feet until it stands still, then tighten the lock nuts"],
+      ["It is loud with some washes only", "One heavy thing, or everything on one side", "Stop, spread the clothes, take some out"],
+      ["It shakes with every load", "The floor is soft or uneven", "Put it on a hard, flat floor"],
+    ] },
+    { type: "h2", text: "1. Look for the transport bolts" },
+    { type: "p", text: "New machines travel with bolts that hold the drum still. If nobody took them out, the drum can't move the way it should and the whole machine jumps. They are at the back, and the user manual shows where. Do this first, because running the machine with them can damage it." },
+    { type: "h2", text: "2. Make it level" },
+    { type: "ol", items: [
+      "Push down on each corner. If the machine rocks, one foot is too short.",
+      "Turn that foot until all four stand firmly.",
+      "Check with a spirit level. Many phones have one as an app.",
+      "Tighten the lock nut on each foot, so it stays that way.",
+    ] },
+    { type: "h2", text: "3. Give the clothes space" },
+    { type: "p", text: "One wet blanket goes to one side of the drum and stays there. Wash heavy things together with a few towels, and don't fill the drum to the top." },
+    { type: "h2", text: "Do rubber feet help?" },
+    { type: "p", text: "We sell them, so here is the honest answer: only after the steps above. Whirlpool suggests a vibration pad when the floor is weak, because it takes up some of the movement. A pad will not fix a machine that isn't level or still has its bolts." },
+    { type: "p", text: "Is yours level and still sliding on the tiles? A set of four [feet pads](/products/washing-machine-feet-pad) costs {price:washing-machine-feet-pad} today." },
+    { type: "h2", text: "When to call a technician" },
+    { type: "ul", items: [
+      "You hear metal on metal, or a hard knock with every turn.",
+      "There is water on the floor.",
+      "It is level, it is empty, and it still jumps.",
+    ] },
+  ],
+  faqs: [
+    { q: "Is a little shaking normal?", a: "Yes. Samsung says that a short pause and some vibration at around 400 turns a minute is normal, while the machine spreads the clothes." },
+    { q: "Can I put cardboard or wood under it?", a: "Better not. Cardboard gets wet and soft, and wood can slide. Use the machine's own feet to make it level." },
+    { q: "I moved house. Do I need the bolts again?", a: "Yes, if you still have them. They hold the drum while the machine is in a car. Take them out again before the first wash." },
+  ],
+  sources: [
+    { name: "Samsung: when the washer vibrates too much", url: "https://www.samsung.com/latin_en/support/home-appliances/what-to-do-when-my-washer-vibrates-excessively" },
+    { name: "Bosch: washing machine vibrates and moves", url: "https://www.bosch-home.co.uk/en/c/spotlight/bltead5e4c6ff2955c7/Customer-service/get-support/washing-machines/vibrates-and-moves" },
+    { name: "LG: vibration and noise", url: "https://www.lg.com/us/support/product-help/CT10000010-1400517829363-vibrations" },
+    { name: "Whirlpool: washer is vibrating or walking", url: "https://producthelp.whirlpool.com/Laundry/Washers/Product_Info/Washer_Product_Assistance/Washer_is_Vibrating,_Walking_or_Moving" },
+  ],
+  relatedCategorySlugs: ["home", "home-appliances"],
+  featuredProductSlugs: ["washing-machine-feet-pad", "anti-vibration-leg-stopper-pads"],
+};

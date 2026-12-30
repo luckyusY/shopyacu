@@ -1,0 +1,62 @@
+import type { Answer } from "./types";
+
+export const learnExcel: Answer = {
+  slug: "learn-excel-in-one-month",
+  publishedAt: "2027-01-22",
+  title: "Can you learn Excel in one month?",
+  metaTitle: "Can You Learn Excel in One Month? A Weekly Plan",
+  description: "A realistic plan to learn Excel in one month: what to learn each week, what to practise with, the mistakes that waste time, and free ways to start.",
+  excerpt: "What to learn each week, what to practise with, and when you don't need to pay for a course.",
+  answer: "Yes, enough for office work: clean tables, the main formulas, a pivot table and a chart you can explain. Plan about an hour of practice on most days. You will not know everything, and nobody who uses Excel every day does either.",
+  keywords: ["learn Excel in one month", "Excel course Kigali", "Excel training Rwanda", "Excel for beginners plan"],
+  tag: "Learning",
+  cover: { look: "school", thing: "sheet", time: "morning" },
+  sections: [
+    { type: "p", text: "Excel has hundreds of functions, and that scares people. An accountant, a shop owner and a project assistant use a small part of them again and again. Learn that part first and leave the rest for the day you need it." },
+    { type: "h2", text: "A plan for four weeks" },
+    { type: "p", text: "This is the order we use in our own course. You can follow it alone too." },
+    { type: "table", head: ["Week", "Learn", "After it you can"], rows: [
+      ["1", "Tables, shortcuts, cleaning a messy list", "Turn a list of names and numbers into a table that makes sense"],
+      ["2", "SUM, AVERAGE, COUNT, IF, XLOOKUP, sorting, dates and percentages", "Find a price or a name without scrolling"],
+      ["3", "Pivot tables, charts and a monthly report", "Answer \"how much did we sell in March?\" in a minute"],
+      ["4", "One complete file, from an empty sheet to a printed page", "Show something you made in a job interview"],
+    ] },
+    { type: "h2", text: "Practise with your own numbers" },
+    { type: "p", text: "Exercises about imaginary companies get boring by Wednesday. Use something you care about:" },
+    { type: "ul", items: [
+      "What you spent on food, transport and airtime in the last two months.",
+      "The stock and sales of a small shop.",
+      "Contributions and loans of your ikimina.",
+      "Who came to the choir, the class or the team training.",
+    ] },
+    { type: "h2", text: "What wastes a month" },
+    { type: "ul", items: [
+      "**Watching videos with Excel closed.** Pause after every step and do it yourself.",
+      "**Merged cells.** They look tidy, and they break sorting, filters and pivot tables.",
+      "**Typing totals by hand.** If a number can be a formula, make it a formula.",
+      "**Starting with macros.** You don't need them to be useful.",
+    ] },
+    { type: "h2", text: "Start free" },
+    { type: "p", text: "You can use Excel in your browser at no cost with [Microsoft 365 for the web](https://www.microsoft.com/en-us/microsoft-365/free-office-online-for-the-web). Microsoft also has [help pages](https://support.microsoft.com/en-us/office/excel-video-training-9bc05390-e94c-46af-a5b3-d7c22f6990bb) for the things people look up most, such as XLOOKUP, IF and pivot tables." },
+    { type: "h2", text: "When a teacher is worth the money" },
+    { type: "p", text: "If you study well alone, use the free pages and keep your money. A course makes sense when a job is waiting, when you already started alone twice and stopped, or when you want somebody to look at your file and tell you what is wrong. Our [Excel course](/courses/excel-course) takes one month in Kigali and costs {price:excel-course}." },
+  ],
+  faqs: [
+    { q: "Do I need my own laptop?", a: "You need one you can use on most days, your own or a shared one. A phone is fine to look at a file, but not to learn on." },
+    { q: "Is Excel still useful now that AI can do it?", a: "Yes. AI can write a formula for you, but you have to see if the result is right. People who know the basics get much more out of it." },
+    { q: "What do I write on my CV?", a: "Write what you can do: pivot tables, XLOOKUP, monthly reports. \"Good at Excel\" tells an employer nothing." },
+  ],
+  cta: {
+    title: "Want a teacher for the month?",
+    text: "Tell us what you need Excel for and where you are now. We will tell you if the course fits.",
+    label: "See the Excel course",
+    href: "/courses/excel-course",
+    message: "Hello Shopyacu, I want to learn Excel. I need it for: ",
+  },
+  sources: [
+    { name: "Microsoft: free Excel for the web", url: "https://www.microsoft.com/en-us/microsoft-365/free-office-online-for-the-web" },
+    { name: "Microsoft: help with Excel", url: "https://support.microsoft.com/en-us/office/excel-video-training-9bc05390-e94c-46af-a5b3-d7c22f6990bb" },
+  ],
+  relatedCategorySlugs: ["courses"],
+  featuredProductSlugs: [],
+};

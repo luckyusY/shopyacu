@@ -15,7 +15,8 @@ export const SITE_TAGLINE = "Online Store & Marketplace in Kigali";
 export const SITE_DESCRIPTION =
   "Shopyacu is Kigali's online store for home, kitchen, bathroom, fitness, office, and outdoor products. Order on WhatsApp with pay-on-delivery (WISHYURA BIKUGEZEHO) across Rwanda.";
 
-export const DEFAULT_OG_IMAGE = "/logo.png";
+/** 1200 x 630, with the bag dressed for the day the link is shared. */
+export const DEFAULT_OG_IMAGE = "/share.png";
 
 export const SOCIAL_LINKS = {
   instagram: "https://www.instagram.com/shopyacu",
@@ -174,6 +175,22 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
       position: index + 1,
       name: item.name,
       item: absoluteUrl(item.path),
+    })),
+  };
+}
+
+/** ItemList JSON-LD for a page that lists products. */
+export function itemListJsonLd(name: string, items: { slug: string; name: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name,
+    numberOfItems: items.length,
+    itemListElement: items.slice(0, 30).map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      url: absoluteUrl(`/products/${item.slug}`),
+      name: item.name,
     })),
   };
 }

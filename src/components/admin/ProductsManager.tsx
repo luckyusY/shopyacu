@@ -445,6 +445,7 @@ export function ProductsManager({
                   {product.active === false ? "Hidden" : "Live"}
                 </Badge>
                 {hidden.includes(product.category) ? <Badge tone="rose">Category hidden</Badge> : null}
+                {product.description ? null : <Badge tone="rose">No description</Badge>}
                 <Badge tone={stockTone(product.stock)}>{product.stock || "In stock"}</Badge>
                 {product.featured ? <Badge tone="accent">Featured</Badge> : null}
               </div>

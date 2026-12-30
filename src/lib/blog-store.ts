@@ -1,7 +1,9 @@
 import type { WithId } from "mongodb";
+import { answers } from "@/content/answers";
 import { getMongoClient } from "@/lib/mongodb";
 import {
   blogPosts as fallbackPosts,
+  isLive,
   normalizeBlogPost,
   sortPostsByDate,
   getRelatedPostsFrom,
@@ -9,10 +11,12 @@ import {
 } from "@/lib/blog";
 import { serviceGuides } from "@/lib/service-guides";
 
-/** Service guides ship with the code; a database post with the same slug wins. */
-function withGuides(posts: BlogPost[]) {
+/** These ship with the code. A database post with the same slug wins. */
+const shipped = [...answers, ...serviceGuides];
+
+function withShipped(posts: BlogPost[]) {
   const slugs = new Set(posts.map((post) => post.slug));
-  return sortPostsByDate([...serviceGuides.filter((guide) => !slugs.has(guide.slug)), ...posts]);
+  return sortPostsByDate([...shipped.filter((post) => !slugs.has(post.slug)), ...posts]);
 }
 
 const databaseName = "shopyacu";
@@ -32,32 +36,46 @@ async function getCollection() {
 }
 
 /**
- * All published posts, newest first. Reads from MongoDB and falls back to the
- * bundled posts when the database is empty or unavailable — same pattern as the
- * product store, so the blog always renders.
+ * Every post, including those waiting for their day. Reads from MongoDB and
+ * falls back to the bundled posts when the database is empty or unavailable —
+ * same pattern as the product store, so the blog always renders.
  */
-export async function getBlogPosts(): Promise<BlogPost[]> {
+async function getEveryPost(): Promise<BlogPost[]> {
   try {
     const collection = await getCollection();
     const docs = await collection.find({}).sort({ publishedAt: -1 }).toArray();
     const posts = docs
       .map(serialize)
       .filter((post): post is BlogPost => Boolean(post));
-    return withGuides(posts.length > 0 ? posts : fallbackPosts);
+    return withShipped(posts.length > 0 ? posts : fallbackPosts);
   } catch {
-    return withGuides(fallbackPosts);
+    return withShipped(fallbackPosts);
   }
 }
 
-export async function getBlogPost(slug: string): Promise<BlogPost | undefined> {
+/** The posts visitors can read today, newest first. */
+export async function getBlogPosts(): Promise<BlogPost[]> {
+  return (await getEveryPost()).filter((post) => isLive(post));
+}
+
+/** For the admin: what is live, and what is waiting, soonest first. */
+export async function getPostSchedule() {
+  const posts = await getEveryPost();
+  return { live: posts.filter((post) => isLive(post)), waiting: posts.filter((post) => !isLive(post)).reverse() };
+}
+
+/** A post that still waits for its day is only returned with `waiting`. */
+export async function getBlogPost(slug: string, { waiting = false } = {}): Promise<BlogPost | undefined> {
+  let post: BlogPost | undefined;
   try {
     const collection = await getCollection();
     const doc = await collection.findOne({ slug });
-    if (doc) return serialize(doc) ?? undefined;
+    if (doc) post = serialize(doc) ?? undefined;
   } catch {
     // fall through to bundled posts
   }
-  return [...serviceGuides, ...fallbackPosts].find((post) => post.slug === slug);
+  post ??= [...shipped, ...fallbackPosts].find((item) => item.slug === slug);
+  return post && (waiting || isLive(post)) ? post : undefined;
 }
 
 export async function getRelatedPosts(slug: string, limit = 3): Promise<BlogPost[]> {

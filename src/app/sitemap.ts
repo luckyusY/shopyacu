@@ -31,10 +31,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     })),
     { url: `${SITE_URL}/blog`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
+    { url: `${SITE_URL}/rwanda-public-holidays`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${SITE_URL}/about`, changeFrequency: "monthly", priority: 0.5 },
   ];
 
+  const products = await getProducts();
+  const stocked = new Set(products.map((product) => product.category));
+  // Empty shelves are kept out of Google until there is something on them.
   const categoryRoutes: MetadataRoute.Sitemap = marketplaceCategories
-    .filter((category) => category.slug !== "courses")
+    .filter((category) => category.slug !== "courses" && stocked.has(category.category))
     .map((category) => ({
       url: `${SITE_URL}${categoryPath(category)}`,
       lastModified: now,
@@ -55,19 +60,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Keep the rest of the sitemap if the blog store is unavailable.
   }
 
-  let productRoutes: MetadataRoute.Sitemap = [];
-  try {
-    const products = await getProducts();
-    productRoutes = products.filter((product) => !getCourse(product.slug)).map((product) => ({
-      url: `${SITE_URL}/products/${product.slug}`,
-      lastModified: product.updatedAt ? new Date(product.updatedAt) : now,
-      changeFrequency: "weekly",
-      priority: 0.6,
-    }));
-  } catch {
-    // If the product store is unavailable, still return the static + category
-    // + blog routes so the sitemap never fails to build.
-  }
+  const productRoutes: MetadataRoute.Sitemap = products.filter((product) => !getCourse(product.slug)).map((product) => ({
+    url: `${SITE_URL}/products/${product.slug}`,
+    lastModified: product.updatedAt ? new Date(product.updatedAt) : now,
+    changeFrequency: "weekly",
+    priority: 0.6,
+  }));
 
   let collectionRoutes: MetadataRoute.Sitemap = [];
   try {

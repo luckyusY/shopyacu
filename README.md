@@ -44,7 +44,9 @@ npm install
 npm run dev
 ```
 
-The Next.js app includes Lenis smooth scrolling and Framer Motion page/product animations.
+The bag in the logo dresses for the day (`src/lib/moments.ts`). Add `?day=2027-12-25` to a page to see another day.
+Answers on the blog go live by themselves on their date. How to write them: `docs/answers/guide.md`.
+A product without a description uses the one in `src/content/product-notes.ts`. A description saved in the admin always wins.
 The admin panel at `/admin` can create and update products in MongoDB, with signed image/video uploads going directly to Cloudinary.
 
 Required Vercel/local environment variables:

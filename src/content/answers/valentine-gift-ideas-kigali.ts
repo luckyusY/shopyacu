@@ -1,0 +1,45 @@
+import type { Answer } from "./types";
+
+export const valentineGifts: Answer = {
+  slug: "valentine-gift-ideas-kigali",
+  publishedAt: "2027-01-29",
+  title: "What is a good Valentine's gift in Kigali?",
+  metaTitle: "Valentine's Gifts in Kigali People Will Really Use",
+  description: "Valentine's gift ideas in Kigali for people who are always cold, love to cook, work late or want to learn, with today's prices and gifts that cost nothing.",
+  excerpt: "Gifts for people who are always cold, love to cook or work too late, with today's prices, and four that cost almost nothing.",
+  answer: "Something for what they do every day. Flowers last a week, and a warmer evening or an easier morning lasts for years. Listen to what they complain about, and you have your answer.",
+  keywords: ["Valentine's gift Kigali", "Valentine's Day Rwanda gift ideas", "gift for girlfriend Kigali", "gift for husband Rwanda"],
+  tag: "Gifts",
+  cover: { look: "valentine", thing: "gift", time: "pink" },
+  sections: [
+    { type: "p", text: "Most bad gifts are bought at the last minute, from the shelf next to the till. You can do better with one question: what does this person do every single day?" },
+    { type: "h2", text: "Think of their day" },
+    { type: "table", head: ["If they…", "You could give", "Price today"], rows: [
+      ["are always cold in the evening", "[A warm blanket or duvet set](/products/assorted-warm-blankets-duvet-sets)", "{price:assorted-warm-blankets-duvet-sets}"],
+      ["work or watch films in bed", "[A laptop table](/products/adjustable-laptop-bed-table)", "{price:adjustable-laptop-bed-table}"],
+      ["cook for everybody", "[A blender](/products/multifunction-8-in-1-blender)", "{price:multifunction-8-in-1-blender}"],
+      ["love crispy food", "[An air fryer](/products/silver-crest-air-fryer-2400-watts)", "{price:silver-crest-air-fryer-2400-watts}"],
+      ["want a better job this year", "[A month of Excel lessons](/courses/excel-course)", "{price:excel-course}"],
+    ] },
+    { type: "p", text: "Two warnings. A kitchen machine is a gift only when they like to cook, otherwise it is a job. And keep fitness things for people who asked for them, because nobody wants a hint on Valentine's Day." },
+    { type: "h2", text: "Gifts that cost almost nothing" },
+    { type: "ul", items: [
+      "Cook the meal they always order when you eat out.",
+      "Print ten photos from your phone and write one line on the back of each.",
+      "Take over the job they hate most for a whole month. Write it on a card, so they can hold you to it.",
+      "Walk the route of your first date again.",
+    ] },
+    { type: "h2", text: "Write the card yourself" },
+    { type: "p", text: "Two honest sentences are better than a printed poem. Name one thing they did this year that you still think about." },
+    { type: "h2", text: "When to order" },
+    { type: "p", text: "In 2027 the 14th of February is a Sunday. If you want something from us before then, write by Thursday 11 February, so there is time to check the colour you want and to choose a day. We deliver in Kigali and you pay when it arrives." },
+    { type: "p", text: "Is it a surprise? Say so in your message and give us your own phone number and a good hour. Then the call comes to you." },
+  ],
+  faqs: [
+    { q: "What can I give with a small budget?", a: "Time is the cheapest gift and the one people remember. If you want something from the shop, tell us your limit on WhatsApp and we will send photos of what fits." },
+    { q: "What do I give a man?", a: "The same question works for everybody: what does he do every day, and what annoys him about it? A warm blanket, a laptop table or a month of lessons doesn't care who opens it." },
+    { q: "We have been together for one month. What is too much?", a: "Anything that needs a place in the house. A meal, a small thing they mentioned once and a card you wrote yourself are plenty." },
+  ],
+  relatedCategorySlugs: ["home", "kitchen", "bedding"],
+  featuredProductSlugs: ["assorted-warm-blankets-duvet-sets", "adjustable-laptop-bed-table", "multifunction-8-in-1-blender", "silver-crest-air-fryer-2400-watts"],
+};

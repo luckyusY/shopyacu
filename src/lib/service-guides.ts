@@ -21,6 +21,7 @@ export const serviceGuides: BlogPost[] = [
     keywords: ["website cost Kigali", "website price Rwanda", "web design price Kigali", "how much is a website in Rwanda"],
     tag: "Website Guide",
     heroImage: "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1200&q=80",
+    cover: { look: "labour", thing: "website", time: "day" },
     relatedCategorySlugs: ["courses"],
     cta: {
       title: "Get a price for your website",
@@ -83,6 +84,7 @@ export const serviceGuides: BlogPost[] = [
     keywords: ["business on Google Kigali", "Google Business Profile Rwanda", "SEO Kigali", "Google Maps business Rwanda"],
     tag: "Website Guide",
     heroImage: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
+    cover: { look: "sunday", thing: "stall", time: "day" },
     relatedCategorySlugs: ["courses"],
     cta: {
       title: "Need a website Google can read?",
@@ -129,6 +131,7 @@ export const serviceGuides: BlogPost[] = [
     keywords: ["AI for business Rwanda", "AI tools small business", "learn AI Kigali", "AI training Rwanda"],
     tag: "AI Guide",
     heroImage: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80",
+    cover: { look: "thursday", thing: "chat", time: "field" },
     relatedCategorySlugs: ["courses"],
     cta: {
       title: "Learn to use AI properly in one month",

@@ -17,7 +17,8 @@ const POSTHOG_KEY =
 
 export function PostHogProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
-    if (!POSTHOG_KEY || posthog.__loaded) return;
+    // Tests on a developer's own computer are not visits.
+    if (!POSTHOG_KEY || posthog.__loaded || window.location.hostname === "localhost") return;
 
     posthog.init(POSTHOG_KEY, {
       api_host: "/ingest",

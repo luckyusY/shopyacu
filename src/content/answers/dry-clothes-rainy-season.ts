@@ -1,0 +1,55 @@
+import type { Answer } from "./types";
+
+export const dryClothes: Answer = {
+  slug: "dry-clothes-rainy-season",
+  publishedAt: "2027-02-12",
+  title: "How do you dry clothes in the rainy season?",
+  metaTitle: "How to Dry Clothes in the Rainy Season Without the Smell",
+  description: "How to dry clothes inside when it rains: a second spin, space between the clothes, moving air, the best room in the house, and why clothes start to smell.",
+  excerpt: "A second spin, some space and moving air. Where to put the rack, where not, and why clothes start to smell.",
+  answer: "Get more water out first with a second spin. Then hang the clothes with space between them and move the air with a fan or an open window. Try to have everything dry within a day, because clothes that stay wet longer start to smell.",
+  keywords: ["dry clothes rainy season", "dry clothes indoors", "clothes drying rack Kigali", "clothes smell after drying inside"],
+  tag: "Home",
+  cover: { look: "rain", thing: "laundry", time: "day" },
+  sections: [
+    { type: "p", text: "The long rains are close, and soon every washing line outside is a bet against the sky. You don't need a dryer to win. You need less water in the clothes and more air around them." },
+    { type: "h2", text: "Do it in this order" },
+    { type: "ol", items: [
+      "**Spin a second time.** It takes a few minutes and saves hours. If you wash by hand, roll the piece in a dry towel and press.",
+      "**Shake every piece** before you hang it.",
+      "**Leave space.** Keep about 5 cm between two hangers, and never put one thing over another.",
+      "**Move the air.** Point a fan at the clothes and open a window a little, so the wet air can leave.",
+      "**Turn things over** after a few hours. Jeans, hoods and pockets are always last.",
+    ] },
+    { type: "h2", text: "Where to put the rack" },
+    { type: "table", head: ["Place", "Good idea?"], rows: [
+      ["A room you use little, with a window", "The best place"],
+      ["Under the balcony roof", "Good, as long as the rain doesn't blow in"],
+      ["The bedroom", "Only with the window open"],
+      ["The bathroom", "No. It is the wettest room you have"],
+      ["Over the sofa or the bed", "No. Now two things are wet"],
+    ] },
+    { type: "h2", text: "Why clothes start to smell" },
+    { type: "p", text: "When cloth stays wet, bacteria and mould have time to grow. After about 24 hours you can smell them. If it happened already, wash the piece again. Perfume and softener only cover the smell until you get warm." },
+    { type: "h2", text: "Plan around the rain" },
+    { type: "ul", items: [
+      "Wash less at a time, more often. Half a load dries much faster than a full one.",
+      "Do uniforms and work clothes first, on a morning with sun.",
+      "Keep towels, jeans and sheets for the driest day of the week.",
+    ] },
+    { type: "h2", text: "What helps" },
+    { type: "p", text: "A rack that stands by itself can follow the sun from the balcony to the living room. Our [drying rack](/products/clothes-drying-rack) costs {price:clothes-drying-rack} today. Shirts dry with fewer creases on hangers, and a [clothes rack](/products/double-pole-telescopic-clothes-rack) ({price:double-pole-telescopic-clothes-rack}) can hold a whole wash." },
+  ],
+  faqs: [
+    { q: "Is it bad to dry clothes inside?", a: "The water in the clothes goes into the air of the room. With closed windows it ends up on the walls, and mould likes that. Keep a window open and it is fine." },
+    { q: "Can I dry clothes with an iron?", a: "An iron can finish a shirt that is almost dry. With wet clothes it takes long and uses a lot of electricity." },
+    { q: "Does a fan use a lot of electricity?", a: "No, much less than anything that makes heat. Look for the watts on its label: a 50 watt fan needs 20 hours to use one unit." },
+  ],
+  sources: [
+    { name: "Saga: how to dry clothes indoors safely, November 2026", url: "https://www.saga.co.uk/magazine/homes/how-to-dry-clothes-indoors-safely" },
+    { name: "Choice: washing tips for wet weather, July 2026", url: "https://www.choice.com.au/home-and-living/laundry-and-cleaning/dryers/articles/winter-laundry-tips" },
+    { name: "Ideal Home: drying laundry indoors, November 2026", url: "https://www.idealhome.co.uk/house-manual/laundry/things-you-should-always-do-when-drying-laundry-indoors" },
+  ],
+  relatedCategorySlugs: ["home", "storage-racks"],
+  featuredProductSlugs: ["clothes-drying-rack", "double-pole-telescopic-clothes-rack", "foldable-electric-ironing-board", "rain-coat"],
+};

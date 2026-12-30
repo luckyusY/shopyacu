@@ -22,6 +22,10 @@ const NAV_GROUPS: NavGroup[] = [
     ],
   },
   {
+    heading: "Content",
+    items: [{ href: "/admin/posts", label: "Answers", icon: "✎", exact: true }],
+  },
+  {
     heading: "Insights",
     items: [
       { href: "/admin/analytics", label: "Analytics", icon: "📈", exact: true },
@@ -106,7 +110,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
       {/* Sidebar (desktop) */}
       <aside className="sticky top-0 hidden h-screen flex-col bg-gradient-to-b from-ink to-[#15161b] p-5 lg:flex">
         <Link href="/admin" className="flex items-center gap-2 rounded-xl px-2 py-1">
-          <Logo imgClassName="h-7" />
+          <Logo light imgClassName="h-8" />
           <span className="rounded-md bg-accent px-2 py-0.5 text-[0.6rem] font-black uppercase tracking-[0.18em] text-ink">
             admin
           </span>
@@ -118,7 +122,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
       {/* Mobile top bar */}
       <header className="sticky top-0 z-30 flex items-center justify-between bg-ink px-4 py-3 text-white lg:hidden">
         <Link href="/admin" className="flex items-center gap-2">
-          <Logo imgClassName="h-6" />
+          <Logo light imgClassName="h-7" />
           <span className="rounded-md bg-accent px-1.5 py-0.5 text-[0.55rem] font-black uppercase tracking-[0.18em] text-ink">
             admin
           </span>

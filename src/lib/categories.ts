@@ -1,3 +1,4 @@
+import { categoryName } from "@/lib/catalog";
 import type { Product } from "@/lib/products";
 
 export type MarketplaceCategory = {
@@ -15,12 +16,52 @@ export type CategoryShowcaseItem = MarketplaceCategory & {
 
 export const marketplaceCategories: MarketplaceCategory[] = [
   {
-    label: "Home",
+    label: categoryName("Home"),
     category: "Home",
     slug: "home",
     image: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80",
     description: "Household finds, furniture helpers, storage, decor, and daily-use essentials.",
     tag: "Home goods",
+  },
+  {
+    label: "Kitchen",
+    category: "Kitchen",
+    slug: "kitchen",
+    image: "/products/product-17.jpg",
+    description: "Air fryers, blenders, cutters and small helpers that make cooking at home quicker.",
+    tag: "Cook easier",
+  },
+  {
+    label: "Bathroom",
+    category: "Bathroom",
+    slug: "bathroom",
+    image: "/products/product-21.jpg",
+    description: "Shower shelves, toilet racks and holders that keep a small bathroom tidy.",
+    tag: "Tidy bathroom",
+  },
+  {
+    label: "Outdoor",
+    category: "Outdoor",
+    slug: "outdoor",
+    image: "/products/product-09.jpg",
+    description: "Rain coats, garden sprayers, air pumps and useful things for outside.",
+    tag: "Rain and sun",
+  },
+  {
+    label: "Fitness",
+    category: "Fitness",
+    slug: "fitness",
+    image: "/products/product-04.jpg",
+    description: "Steppers, resistance bands and simple equipment for training at home.",
+    tag: "Train at home",
+  },
+  {
+    label: "Office",
+    category: "Office",
+    slug: "office",
+    image: "/products/product-11.jpg",
+    description: "Laptop tables and accessories for studying and working from home.",
+    tag: "Work and study",
   },
   {
     label: "Wedding",

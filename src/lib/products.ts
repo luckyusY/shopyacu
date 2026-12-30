@@ -265,7 +265,7 @@ export function normalizeProduct(product: Partial<Product>): Product {
     media: dedupedMedia.length ? dedupedMedia : [{ type: "image", url: image }],
     badge: product.badge?.trim() || undefined,
     tags: normalizeTags(product.tags),
-    description: product.description?.trim() || `${name} is available from Shopyacu for local online ordering and delivery.`,
+    description: product.description?.trim() ?? "",
     highlights: normalizeTextList(product.highlights, 6, 200),
     howToUse: normalizeTextList(product.howToUse, 6, 200),
     seoKeywords: normalizeTextList(product.seoKeywords, 12, 80),
@@ -296,12 +296,4 @@ export function getProduct(slug: string) {
   return products.find((product) => product.slug === slug);
 }
 
-export function formatPrice(price: number) {
-  if (!Number.isFinite(price) || price <= 0) return "Ask for price";
-
-  return new Intl.NumberFormat("en-RW", {
-    style: "currency",
-    currency: "RWF",
-    maximumFractionDigits: 0,
-  }).format(price);
-}
+export { formatPrice } from "./price";

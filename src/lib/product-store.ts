@@ -1,7 +1,8 @@
 import type { Filter, WithId } from "mongodb";
 import { getHiddenCategories, isCategoryHidden } from "@/lib/category-visibility";
 import { getMongoClient } from "@/lib/mongodb";
-import { normalizeProduct, products as fallbackProducts, slugify, type Product } from "@/lib/products";
+import { productNotes } from "@/content/product-notes";
+import { normalizeProduct, products as builtInProducts, slugify, type Product } from "@/lib/products";
 
 const databaseName = "shopyacu";
 const collectionName = "products";
@@ -11,15 +12,32 @@ type ProductDocument = Omit<Product, "createdAt" | "updatedAt"> & {
   updatedAt?: Date | string;
 };
 
+/** The sentence that an old import wrote for every product. It tells a customer nothing. */
+const FILLER = /is available from Shopyacu for local online ordering and delivery\.$/;
+
+function noteFor(slug: string) {
+  const note = productNotes[slug];
+  return note && `<p>${note.text}</p><ul>${note.points.map((point) => `<li>${point}</li>`).join("")}</ul>`;
+}
+
+/** Fills the gaps of a product with our own words. What the owner wrote always stays. */
+function withWords(product: Product): Product {
+  const written = FILLER.test(product.description) ? "" : product.description;
+  const name = /^Product \d+$/.test(product.name) ? productNotes[product.slug]?.name : undefined;
+  return { ...product, name: name ?? product.name, description: written || noteFor(product.slug) || "" };
+}
+
+const fallbackProducts = builtInProducts.map((product) => ({ ...product, description: noteFor(product.slug) ?? product.description }));
+
 function serializeProduct(document: WithId<ProductDocument> | ProductDocument): Product {
   const product = { ...(document as ProductDocument & { _id?: unknown }) };
   delete product._id;
 
-  return normalizeProduct({
+  return withWords(normalizeProduct({
     ...product,
     createdAt: product.createdAt ? new Date(product.createdAt).toISOString() : undefined,
     updatedAt: product.updatedAt ? new Date(product.updatedAt).toISOString() : undefined,
-  });
+  }));
 }
 
 async function getCollection() {

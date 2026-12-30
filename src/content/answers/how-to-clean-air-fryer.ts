@@ -1,0 +1,56 @@
+import type { Answer } from "./types";
+
+export const cleanAirFryer: Answer = {
+  slug: "how-to-clean-air-fryer",
+  publishedAt: "2027-02-02",
+  title: "How do you clean an air fryer without damaging it?",
+  metaTitle: "How to Clean an Air Fryer Without Ruining the Basket",
+  description: "How to clean an air fryer basket and heater safely: what to do after every use, how to remove old hard fat, and the five things that ruin the coating.",
+  excerpt: "What to do after every use, how to get old hard fat off, and what ruins the basket.",
+  answer: "Unplug it, let it cool, and wash the basket with hot water, dish soap and a soft sponge after every use. Never use steel wool, and never put the machine itself in water. For old, hard fat use a paste of baking soda and water.",
+  keywords: ["how to clean air fryer", "clean air fryer basket", "air fryer smoke", "air fryer Kigali"],
+  tag: "Kitchen",
+  cover: { look: "mothers", thing: "clean", time: "field" },
+  sections: [
+    { type: "p", text: "The dark coating in the basket stops food from sticking. Once it is scratched, it doesn't come back. So clean it with soft things, hot water and a bit of patience." },
+    { type: "h2", text: "After every use" },
+    { type: "ol", items: [
+      "Unplug the machine and let it cool down.",
+      "Wipe loose fat out of the basket with a paper towel. Don't pour it into the sink, because it gets hard in the pipe.",
+      "Wash the basket and the tray with hot water, dish soap and a soft sponge.",
+      "Open blocked holes with a toothpick.",
+      "Let everything dry before you close it.",
+    ] },
+    { type: "h2", text: "Every few weeks" },
+    { type: "p", text: "Look at the heater, the metal ring above the basket. When the machine is cold and unplugged, brush off old food with a soft brush and wipe with a damp cloth. Then wipe the outside. That's all it needs." },
+    { type: "h2", text: "When the fat is old and hard" },
+    { type: "ol", items: [
+      "Mix baking soda with a little water until it is as thick as toothpaste.",
+      "Put it on the hard spots and leave it for a while.",
+      "Rub with a soft brush or sponge, then rinse.",
+      "Still there? Do it again. Two soft rounds are better than one hard one.",
+    ] },
+    { type: "h2", text: "What ruins it" },
+    { type: "table", head: ["Don't", "Because"], rows: [
+      ["Use steel wool, a wire brush, a knife or a fork", "They scratch the coating"],
+      ["Hold the machine under the tap", "The heater and the electronics are inside"],
+      ["Put the basket in the dishwasher every day", "It wears the coating down, even when the book allows it"],
+      ["Close it while it is wet", "It starts to smell"],
+    ] },
+    { type: "h2", text: "It smokes or smells" },
+    { type: "p", text: "White smoke is usually old fat under the basket that gets hot again. Switch it off, let it cool, clean the drawer and try once more. A new machine can smell a little the first time. A smell of burnt plastic that stays is different: stop using it and call the shop where you bought it." },
+    { type: "h2", text: "Does baking paper help?" },
+    { type: "p", text: "Yes, when food lies on top of it. Never heat the empty machine with loose paper inside. The fan can lift the paper up to the heater." },
+  ],
+  faqs: [
+    { q: "Can I use bleach?", a: "No. Food touches this basket. Dish soap and hot water are enough, and baking soda takes care of the rest." },
+    { q: "How do I get rid of the smell of fish?", a: "Wash the basket and the tray right after cooking, dry them and leave the drawer open for an hour." },
+    { q: "The coating is coming off. Can I still use it?", a: "If it comes off in pieces, stop using that basket and ask the seller for a new one. A few thin scratches are a reason to be softer from now on." },
+  ],
+  sources: [
+    { name: "Choice: how to clean an air fryer", url: "https://www.choice.com.au/home-and-living/kitchen/benchtop-cooking/articles/how-to-clean-an-air-fryer" },
+    { name: "Philips: cleaning your Airfryer", url: "https://www.usa.philips.com/c-f/XC000012903" },
+  ],
+  relatedCategorySlugs: ["kitchen", "home-appliances"],
+  featuredProductSlugs: ["silver-crest-air-fryer-2400-watts", "silver-crest-8l-air-fryer"],
+};

@@ -1,0 +1,61 @@
+import type { Answer } from "./types";
+
+export const websiteOrInstagram: Answer = {
+  slug: "website-or-instagram-business-rwanda",
+  publishedAt: "2027-01-15",
+  title: "Does your business need a website, or is Instagram enough?",
+  metaTitle: "Website or Instagram for a Small Business in Rwanda?",
+  description: "Website or Instagram first? How to decide for a small business in Rwanda, what each one does well, and a cheap way to find out before you pay for a website.",
+  excerpt: "We build websites, and still we don't think everybody needs one. Here is how we would decide.",
+  answer: "If people buy when they see your photos, start with Instagram and WhatsApp. If people search for what you do, or check you before they pay, you need a website. Many businesses need the first today and the second a year later.",
+  keywords: ["website or Instagram for business", "does my business need a website Rwanda", "small business website Kigali", "sell on Instagram Rwanda"],
+  tag: "Business",
+  cover: { look: "tuesday", thing: "website", time: "morning" },
+  sections: [
+    { type: "p", text: "We build websites, so you might expect us to say that everybody needs one. We don't think so. A website that nobody visits is money on a shelf. This is how we would decide." },
+    { type: "h2", text: "Start from how customers find you" },
+    { type: "table", head: ["Your business", "Start with", "Because"], rows: [
+      ["Clothes, cakes, hair, decoration", "Instagram and WhatsApp", "People buy with their eyes"],
+      ["Garage, clinic, salon, restaurant", "A Google Business Profile", "People look at the map when they need you"],
+      ["Consulting, construction, training", "A website", "Clients check you before they call"],
+      ["A shop with more than 30 products", "A website with a shop", "Nobody scrolls through 200 posts to find a price"],
+      ["School, church, organisation", "A website", "People look for dates, fees and documents"],
+    ] },
+    { type: "h2", text: "What Instagram does well" },
+    { type: "p", text: "It is free, it is already on people's phones, and they can answer you. A good photo today can bring an order tonight. Add WhatsApp Business, which is free to download and shows your address, email and website in your profile, and you can run a real shop with two apps." },
+    { type: "h2", text: "Where it stops" },
+    { type: "ul", items: [
+      "The page is not yours. If the account is blocked or stolen, the messages and photos go with it.",
+      "Old posts sink. A customer who wants a price from March has to ask you.",
+      "You answer the same five questions all day: price, size, place, delivery, opening hours.",
+      "A bank, a tender or a client abroad often asks for a website and an email address with your company's name.",
+    ] },
+    { type: "h2", text: "What a website adds" },
+    { type: "p", text: "It answers while you sleep. Each service can have its own page for Google to find. And the address stays yours when you change designers. It only works if it is fast on a phone and somebody keeps the prices right, so plan for that work too." },
+    { type: "h2", text: "A cheap way to find out" },
+    { type: "ol", items: [
+      "Open Instagram and WhatsApp Business this week, with the same name, photo and phone number on both.",
+      "Do customers come to you, or do you go to them? Then make a Google Business Profile. [This guide shows how](/blog/get-your-business-on-google-kigali).",
+      "For one month, write down every question you get. If the same one comes five times a day, a website will save you time.",
+      "Then compare prices. [What a website costs in Kigali](/blog/website-cost-kigali) lists what to ask before you pay anyone, us included.",
+    ] },
+  ],
+  faqs: [
+    { q: "Can I start with a small website?", a: "Yes. One page with what you do, photos, prices and a WhatsApp button is a complete website. You can add a shop later, as long as the address is registered in your name." },
+    { q: "Can customers order from a website by WhatsApp?", a: "Yes. This shop works like that: you fill a cart and it becomes a WhatsApp message." },
+    { q: "Can I use both?", a: "That is the best end point. Instagram brings people in, and the website answers their questions and takes the order." },
+  ],
+  cta: {
+    title: "Not sure which one you need?",
+    text: "Tell us what you sell and how people find you today. If Instagram is enough for now, we will say so.",
+    label: "See what we build",
+    href: "/website-design",
+    message: "Hello Shopyacu, I read your answer about websites and Instagram. My business is: ",
+  },
+  sources: [
+    { name: "Google: who can have a Business Profile", url: "https://support.google.com/business/answer/3038177" },
+    { name: "WhatsApp: about WhatsApp Business", url: "https://faq.whatsapp.com/641572844337957" },
+  ],
+  relatedCategorySlugs: [],
+  featuredProductSlugs: [],
+};

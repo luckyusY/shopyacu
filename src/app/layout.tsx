@@ -1,12 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
-import { FloatingSupport } from "@/components/FloatingSupport";
-import { InstallPrompt } from "@/components/InstallPrompt";
+import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
 import { JsonLd } from "@/components/JsonLd";
 import { PostHogProvider } from "@/components/PostHogProvider";
-import { ScrollProgressIndicator } from "@/components/ScrollProgressIndicator";
-import { SmoothMotionProvider } from "@/components/SmoothMotionProvider";
 import {
   SITE_URL,
   SITE_NAME,
@@ -17,26 +13,10 @@ import {
   websiteJsonLd,
   storeJsonLd,
 } from "@/lib/seo";
-import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-});
+const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"] });
+const instrument = Instrument_Sans({ variable: "--font-instrument", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -68,12 +48,8 @@ export const metadata: Metadata = {
   },
   manifest: "/manifest.webmanifest",
   icons: {
-    icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
-      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
-    ],
-    shortcut: "/favicon.ico",
+    // favicon.ico is added by Next.js. Browsers that can draw SVG use the bag of the day.
+    icon: [{ url: "/tab-icon.svg", type: "image/svg+xml" }],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: "Shopyacu" },
@@ -97,7 +73,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f68b1e",
+  themeColor: "#2b2d31",
 };
 
 export default function RootLayout({
@@ -108,7 +84,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${spaceGrotesk.variable} h-full antialiased`}
+      className={`${bricolage.variable} ${instrument.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <JsonLd data={organizationJsonLd()} />
@@ -120,20 +96,14 @@ export default function RootLayout({
         />
         <Script id="google-analytics" strategy="afterInteractive">
           {`
+            window['ga-disable-G-M7CDRBWQL9'] = location.hostname === 'localhost';
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
             gtag('config', 'G-M7CDRBWQL9');
           `}
         </Script>
-        <PostHogProvider>
-          <SmoothMotionProvider>
-            {children}
-            <ScrollProgressIndicator />
-            <FloatingSupport />
-            <InstallPrompt />
-          </SmoothMotionProvider>
-        </PostHogProvider>
+        <PostHogProvider>{children}</PostHogProvider>
       </body>
     </html>
   );

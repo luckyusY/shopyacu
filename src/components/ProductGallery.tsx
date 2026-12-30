@@ -1,232 +1,111 @@
 "use client";
 
 import Image from "next/image";
-import { AnimatePresence, m, useReducedMotion } from "framer-motion";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { ArrowIcon, CloseIcon } from "@/components/icons";
 import type { ProductMedia } from "@/lib/products";
+
+const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const arrow = "absolute top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-ink transition hover:bg-ink hover:text-white";
 
 type ProductGalleryProps = {
   media: ProductMedia[];
   name: string;
-  fallbackImage: string;
+  /** Buttons in the corner of the photo. */
+  children?: ReactNode;
 };
 
-const SWIPE_THRESHOLD = 45;
-
-export function ProductGallery({ media, name, fallbackImage }: ProductGalleryProps) {
+/** Photos and videos to swipe through. Tapping a photo opens it full screen. */
+export function ProductGallery({ media, name, children }: ProductGalleryProps) {
   const [active, setActive] = useState(0);
-  const [zoomOpen, setZoomOpen] = useState(false);
-  const reduceMotion = useReducedMotion();
-  const touchStartX = useRef<number | null>(null);
-  const thumbStripRef = useRef<HTMLDivElement>(null);
+  const [zoomed, setZoomed] = useState(false);
+  const track = useRef<HTMLUListElement>(null);
+  const viewer = useRef<HTMLDialogElement>(null);
+  const many = media.length > 1;
+  const current = media[active];
 
-  const count = media.length;
-  const current = media[active] ?? media[0];
-
-  const go = useCallback(
-    (direction: 1 | -1) => {
-      setActive((index) => (index + direction + count) % count);
-    },
-    [count],
-  );
-
-  function onTouchStart(event: React.TouchEvent) {
-    touchStartX.current = event.touches[0]?.clientX ?? null;
+  function show(index: number) {
+    const next = (index + media.length) % media.length;
+    const list = track.current;
+    list?.scrollTo({ left: next * list.clientWidth, behavior: Math.abs(next - active) > 1 || calm() ? "instant" : "smooth" });
+    setActive(next);
   }
 
-  function onTouchEnd(event: React.TouchEvent) {
-    if (touchStartX.current === null || count < 2) return;
-    const delta = (event.changedTouches[0]?.clientX ?? 0) - touchStartX.current;
-    if (Math.abs(delta) > SWIPE_THRESHOLD) go(delta < 0 ? 1 : -1);
-    touchStartX.current = null;
+  // A video plays while it is in view, and rests when it is not.
+  useEffect(() => {
+    track.current?.querySelectorAll("video").forEach((video) => {
+      if (video.dataset.slide === String(active) && !zoomed && !calm()) void video.play().catch(() => {});
+      else video.pause();
+    });
+  }, [active, zoomed]);
+
+  function open() {
+    setZoomed(true);
+    viewer.current?.showModal();
   }
 
-  // Keep the active thumbnail visible within the scrollable strip.
-  useEffect(() => {
-    const strip = thumbStripRef.current;
-    const node = strip?.children[active] as HTMLElement | undefined;
-    node?.scrollIntoView({ block: "nearest", inline: "center", behavior: reduceMotion ? "auto" : "smooth" });
-  }, [active, reduceMotion]);
-
-  // Arrow keys + Escape while the zoom overlay is open.
-  useEffect(() => {
-    if (!zoomOpen) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setZoomOpen(false);
-      if (event.key === "ArrowRight") go(1);
-      if (event.key === "ArrowLeft") go(-1);
-    };
-    window.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [zoomOpen, go]);
-
-  const isVideo = current.type === "video";
+  function onKeyDown(event: KeyboardEvent) {
+    if (event.key === "ArrowRight") show(active + 1);
+    if (event.key === "ArrowLeft") show(active - 1);
+  }
 
   return (
-    <div className="flex w-full min-w-0 max-w-full flex-col gap-3">
-      <div
-        className="group relative aspect-square max-h-[58vh] touch-pan-y select-none overflow-hidden rounded-2xl border border-ink/10 bg-white shadow-sm sm:max-h-none sm:rounded-3xl"
-        onTouchStart={onTouchStart}
-        onTouchEnd={onTouchEnd}
-      >
-        {isVideo ? (
-          <video
-            key={current.url}
-            src={current.url}
-            poster={current.poster || fallbackImage}
-            controls
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            className="h-full w-full bg-black object-contain"
-          />
-        ) : (
-          <button
-            type="button"
-            onClick={() => setZoomOpen(true)}
-            aria-label={`Zoom ${name}`}
-            className="block h-full w-full cursor-zoom-in"
-          >
-            <Image
-              src={current.url}
-              alt={`${name}${active > 0 ? ` view ${active + 1}` : ""}`}
-              fill
-              sizes="(min-width:1024px) 45vw, 100vw"
-              priority
-              className="object-contain p-2 sm:p-4"
-            />
-          </button>
-        )}
-
-        {count > 1 ? (
+    <div className="min-w-0 lg:sticky lg:top-28 lg:self-start">
+      <div className="group relative -mx-4 overflow-hidden bg-white sm:mx-0 sm:rounded-[2rem]">
+        <ul
+          ref={track}
+          onScroll={({ currentTarget: list }) => {
+            const place = list.scrollLeft / list.clientWidth;
+            if (Math.abs(place - Math.round(place)) < 0.02) setActive(Math.round(place));
+          }}
+          className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain"
+        >
+          {media.map((item, index) => (
+            <li key={item.url} className="relative aspect-square w-full flex-none snap-center">
+              {item.type === "video" ? (
+                <video data-slide={index} src={item.url} poster={item.poster} controls muted loop playsInline preload="none" aria-label={`Video of ${name}`} className="h-full w-full bg-black object-contain" />
+              ) : (
+                <button type="button" onClick={open} aria-label={`See photo ${index + 1} of ${name} full screen`} className="block h-full w-full cursor-zoom-in">
+                  <Image src={item.url} alt={index ? `${name}, photo ${index + 1}` : name} fill sizes="(min-width: 1280px) 610px, (min-width: 1024px) 48vw, 100vw" loading={index ? "lazy" : "eager"} fetchPriority={index ? "auto" : "high"} className="object-contain" />
+                </button>
+              )}
+            </li>
+          ))}
+        </ul>
+        {many ? (
           <>
-            <button
-              type="button"
-              onClick={() => go(-1)}
-              aria-label="Previous image"
-              className="absolute left-2 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-white/85 text-ink shadow-md backdrop-blur transition hover:bg-white active:scale-95 sm:h-11 sm:w-11 sm:opacity-0 sm:group-hover:opacity-100"
-            >
-              <span className="text-xl leading-none">&#8249;</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => go(1)}
-              aria-label="Next image"
-              className="absolute right-2 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-white/85 text-ink shadow-md backdrop-blur transition hover:bg-white active:scale-95 sm:h-11 sm:w-11 sm:opacity-0 sm:group-hover:opacity-100"
-            >
-              <span className="text-xl leading-none">&#8250;</span>
-            </button>
-            <span className="absolute bottom-2.5 left-1/2 -translate-x-1/2 rounded-full bg-ink/80 px-3 py-1 text-xs font-bold text-white sm:bottom-3">
-              {active + 1} / {count}
-            </span>
+            <button type="button" onClick={() => show(active - 1)} aria-label="Photo before" className={`${arrow} left-3 hidden opacity-0 focus-visible:opacity-100 group-hover:opacity-100 md:grid`}><ArrowIcon className="h-5 w-5 rotate-180" /></button>
+            <button type="button" onClick={() => show(active + 1)} aria-label="Next photo" className={`${arrow} right-3 hidden opacity-0 focus-visible:opacity-100 group-hover:opacity-100 md:grid`}><ArrowIcon className="h-5 w-5" /></button>
+            <p className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-ink/80 px-3 py-1 text-sm font-semibold text-white">{active + 1} / {media.length}</p>
           </>
         ) : null}
-
-        {!isVideo ? (
-          <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-ink/70 px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-wide text-white sm:opacity-0 sm:transition sm:group-hover:opacity-100">
-            Tap to zoom
-          </span>
-        ) : null}
+        <div className="absolute right-3 top-3 flex flex-col gap-2">{children}</div>
       </div>
 
-      {count > 1 ? (
-        <div
-          ref={thumbStripRef}
-          className="-mx-1 flex w-full min-w-0 max-w-[calc(100vw-1.5rem)] snap-x gap-2 overflow-x-auto overscroll-x-contain px-1 pb-1 sm:max-w-full sm:gap-2.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        >
-          {media.map((item, index) => {
-            const thumb = item.type === "video" ? item.poster || fallbackImage : item.url;
-            const isActive = index === active;
-            return (
-              <button
-                key={`${item.url}-${index}`}
-                type="button"
-                onClick={() => setActive(index)}
-                aria-label={`Show ${name} view ${index + 1}`}
-                aria-current={isActive}
-                className={`relative aspect-square w-14 flex-none snap-start overflow-hidden rounded-xl border-2 bg-white transition active:scale-95 sm:w-20 ${
-                  isActive ? "border-accent" : "border-ink/10 hover:border-ink/30"
-                }`}
-              >
-                <Image src={thumb} alt="" fill sizes="80px" className="object-cover sm:object-contain sm:p-1.5" />
-                {item.type === "video" ? (
-                  <span className="absolute inset-0 grid place-items-center bg-black/15 text-lg text-white">&#9658;</span>
-                ) : null}
+      {many ? (
+        <ul className="no-scrollbar mt-3 flex gap-2 overflow-x-auto p-1 sm:gap-3">
+          {media.map((item, index) => (
+            <li key={item.url} className="flex-none">
+              <button type="button" onClick={() => show(index)} aria-label={`Show ${item.type} ${index + 1}`} aria-current={index === active} className={`relative block h-16 w-16 overflow-hidden rounded-2xl bg-white ring-2 transition sm:h-20 sm:w-20 ${index === active ? "ring-accent" : "ring-transparent hover:ring-ink/25"}`}>
+                {item.type === "image" || item.poster ? <Image src={item.type === "video" ? item.poster! : item.url} alt="" fill sizes="80px" className="object-cover" /> : null}
+                {item.type === "video" ? <span aria-hidden className="absolute inset-0 grid place-items-center bg-ink/35"><svg viewBox="0 0 24 24" className="h-7 w-7 fill-white"><path d="M8 5.5v13l11-6.5z" /></svg></span> : null}
               </button>
-            );
-          })}
-        </div>
+            </li>
+          ))}
+        </ul>
       ) : null}
 
-      <AnimatePresence>
-        {zoomOpen ? (
-          <m.div
-            key="zoom"
-            initial={reduceMotion ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.18 }}
-            role="dialog"
-            aria-modal="true"
-            aria-label={`${name} image viewer`}
-            className="fixed inset-0 z-[60] flex items-center justify-center bg-ink/90 backdrop-blur-sm"
-            onClick={() => setZoomOpen(false)}
-            onTouchStart={onTouchStart}
-            onTouchEnd={onTouchEnd}
-          >
-            <button
-              type="button"
-              onClick={() => setZoomOpen(false)}
-              aria-label="Close viewer"
-              className="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full bg-white/15 text-2xl leading-none text-white transition hover:bg-white/25"
-            >
-              &times;
-            </button>
-            <div className="relative h-[82vh] w-[92vw]" onClick={(event) => event.stopPropagation()}>
-              {isVideo ? (
-                <video src={current.url} poster={current.poster || fallbackImage} controls playsInline autoPlay muted loop className="h-full w-full object-contain" />
-              ) : (
-                <Image src={current.url} alt={`${name} enlarged`} fill sizes="92vw" className="object-contain" />
-              )}
-            </div>
-            {count > 1 ? (
-              <>
-                <button
-                  type="button"
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    go(-1);
-                  }}
-                  aria-label="Previous image"
-                  className="absolute left-3 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-white/15 text-2xl leading-none text-white transition hover:bg-white/25"
-                >
-                  &#8249;
-                </button>
-                <button
-                  type="button"
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    go(1);
-                  }}
-                  aria-label="Next image"
-                  className="absolute right-3 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-white/15 text-2xl leading-none text-white transition hover:bg-white/25"
-                >
-                  &#8250;
-                </button>
-                <span className="absolute bottom-5 left-1/2 -translate-x-1/2 rounded-full bg-white/15 px-3 py-1 text-sm font-bold text-white">
-                  {active + 1} / {count}
-                </span>
-              </>
-            ) : null}
-          </m.div>
+      <dialog ref={viewer} aria-label={`${name}, full screen`} onClose={() => setZoomed(false)} onKeyDown={onKeyDown} onClick={(event) => event.target === event.currentTarget && event.currentTarget.close()} className="m-0 h-dvh max-h-none w-dvw max-w-none bg-white">
+        {zoomed && current.type === "image" ? <Image src={current.url} alt={name} fill sizes="100vw" className="pointer-events-none object-contain" /> : null}
+        {zoomed && current.type === "video" ? <video src={current.url} poster={current.poster} controls autoPlay muted loop playsInline className="h-full w-full object-contain" /> : null}
+        <button type="button" onClick={() => viewer.current?.close()} aria-label="Close" className="absolute right-4 top-4 grid h-12 w-12 place-items-center rounded-full bg-ink text-white"><CloseIcon /></button>
+        {many ? (
+          <>
+            <button type="button" onClick={() => show(active - 1)} aria-label="Photo before" className={`${arrow} left-3`}><ArrowIcon className="h-5 w-5 rotate-180" /></button>
+            <button type="button" onClick={() => show(active + 1)} aria-label="Next photo" className={`${arrow} right-3`}><ArrowIcon className="h-5 w-5" /></button>
+          </>
         ) : null}
-      </AnimatePresence>
+      </dialog>
     </div>
   );
 }

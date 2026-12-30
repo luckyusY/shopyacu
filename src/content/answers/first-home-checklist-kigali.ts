@@ -1,0 +1,63 @@
+import type { Answer } from "./types";
+
+export const firstHome: Answer = {
+  slug: "first-home-checklist-kigali",
+  publishedAt: "2027-01-05",
+  title: "What do you need for your first home in Kigali?",
+  metaTitle: "First Home Checklist for Kigali: What to Buy First",
+  description: "A first home checklist for Kigali: what to check before you move in, what to buy for the first day, what can wait, and what the basics cost today.",
+  excerpt: "What to check before you move in, what to buy for the first night, and what can wait until you have lived there for two weeks.",
+  answer: "On the first day you need a bed, light, water, a way to cook and something to clean with. Live there for two weeks before you buy the rest. The rooms will show you what is missing, and you will buy less.",
+  keywords: ["first home checklist Kigali", "moving house Kigali", "what to buy for a new house Rwanda", "new apartment checklist"],
+  tag: "Home",
+  cover: { look: "monday", thing: "house", time: "morning" },
+  sections: [
+    { type: "p", text: "The first night in your own place feels good. The first shopping trip feels expensive, because everything seems urgent at the same time. It helps to split the list in three: before you move, the first day, and the first month." },
+    { type: "h2", text: "Before you move in" },
+    { type: "p", text: "Do this while the rooms are still empty and the landlord still answers quickly:" },
+    { type: "ul", items: [
+      "**Open every tap and press every switch.** Flush the toilet too. Repairs are easier to ask for before you pay than after.",
+      "**Write down the electricity meter number.** It has 11 digits and it is on the box of the meter. You need it every time you buy electricity by phone.",
+      "**Ask about the water tank.** Water can stop for up to a day after heavy rain. If the building has no tank, keep a full jerry can at home.",
+      "**Measure.** The doors, the corners and the place for the bed. Take a photo with the tape measure in it, so you don't have to guess in the shop.",
+      "**Ask who pays for what:** water, cleaning, security and rubbish.",
+    ] },
+    { type: "h2", text: "What you need for the first day" },
+    { type: "ul", items: [
+      "A mattress, sheets and a blanket. Nights in Kigali are cooler than new people expect.",
+      "Two light bulbs and a padlock.",
+      "A bucket, a basin and a jerry can.",
+      "Something to cook on, one pan, a knife, two plates and two cups.",
+      "Soap, a broom, a mop, a cloth, a bin and toilet paper.",
+      "An extension cable, because the socket is never where you need it.",
+    ] },
+    { type: "p", text: "That is enough to sleep, wash and eat. You can find most of it in one trip to a market near you." },
+    { type: "h2", text: "What makes the first month easier" },
+    { type: "p", text: "Clothes on a chair and shoes at the door make a new home feel messy, even when it is clean. These four things fix that. The prices are ours, as they are today:" },
+    { type: "table", head: ["What", "Why", "Price today"], rows: [
+      ["[Clothes rack](/products/double-pole-telescopic-clothes-rack)", "Costs less than a wardrobe and moves with you to the next house", "{price:double-pole-telescopic-clothes-rack}"],
+      ["[Shoe rack](/products/stainless-steel-shoes-rack)", "Keeps the red dust at the door", "{price:stainless-steel-shoes-rack}"],
+      ["[Drying rack](/products/clothes-drying-rack)", "For washing days with rain", "{price:clothes-drying-rack}"],
+      ["[Shower shelves, 5 pieces](/products/shower-caddy-5-pack)", "They stick to the wall, so no drilling in a rented bathroom", "{price:shower-caddy-5-pack}"],
+      ["All four", "", "**{total:double-pole-telescopic-clothes-rack,stainless-steel-shoes-rack,clothes-drying-rack,shower-caddy-5-pack}**"],
+    ] },
+    { type: "h2", text: "What can wait" },
+    { type: "p", text: "The air fryer, the blender, the big sofa, curtains for every room, and anything you only saw in a video. After two weeks you know if you really cook at home, where the sun comes in and where you sit in the evening. Then buy for that life." },
+    { type: "h2", text: "Three ways to spend less" },
+    { type: "ol", items: [
+      "**Buy the right size once.** A rack that is 5 cm too wide comes back, and you pay for the trip.",
+      "**Put things on one order.** One delivery costs less than four.",
+      "**Choose things that can move.** In a rented house, a rack that folds is worth more than furniture that fits only one wall.",
+    ] },
+  ],
+  faqs: [
+    { q: "How much money do I need for the basics?", a: "The four storage things in the table cost {total:double-pole-telescopic-clothes-rack,stainless-steel-shoes-rack,clothes-drying-rack,shower-caddy-5-pack} together today. The mattress, kitchen and cleaning things depend on where you buy them, so visit one market with your list before you decide on a budget." },
+    { q: "Should I buy furniture before I move in?", a: "Only the bed. Wait with the rest until you have measured the rooms and lived in them for two weeks." },
+    { q: "How do I buy electricity in a new house?", a: "Most homes have a prepaid meter. With MTN MoMo, dial *182# and follow the menu to electricity, type the 11-digit meter number and the amount, and you get a 20-digit code to type into the meter." },
+  ],
+  sources: [
+    { name: "Living in Kigali: electricity meters, water and tanks", url: "https://livinginkigali.com/utilising-utilities-in-kigali/" },
+  ],
+  relatedCategorySlugs: ["home", "storage-racks", "bathroom"],
+  featuredProductSlugs: ["double-pole-telescopic-clothes-rack", "stainless-steel-shoes-rack", "clothes-drying-rack", "shower-caddy-5-pack"],
+};

@@ -1,28 +1,27 @@
-import Image from "next/image";
+"use client";
 
-const LOGO_WIDTH = 1518;
-const LOGO_HEIGHT = 420;
+import { LogoArt } from "@/components/brand/LogoArt";
+import { lookAt } from "@/lib/moments";
+import { useNow } from "@/lib/use-now";
 
 type LogoProps = {
   className?: string;
   imgClassName?: string;
-  priority?: boolean;
+  /** For dark backgrounds. */
+  light?: boolean;
 };
 
-// Brand wordmark with transparent background so it can sit directly on header
-// colors and page surfaces.
-export function Logo({ className = "", imgClassName = "h-7", priority = false }: LogoProps) {
+/**
+ * The living logo. It loads as the plain wordmark, then dresses for the day in
+ * Kigali: every weekday has a look, and so has every special day of the year.
+ */
+export function Logo({ className = "", imgClassName = "h-8", light = false }: LogoProps) {
+  const now = useNow();
+  const look = now ? lookAt(now) : null;
+
   return (
     <span className={`inline-flex items-center ${className}`}>
-      <Image
-        src="/logo.png"
-        alt="Shopyacu"
-        width={LOGO_WIDTH}
-        height={LOGO_HEIGHT}
-        priority={priority}
-        sizes="(max-width:640px) 160px, 220px"
-        className={`w-auto ${imgClassName}`}
-      />
+      <LogoArt key={look} look={look} light={light} className={`aspect-[1390/350] w-auto ${imgClassName}`} />
     </span>
   );
 }

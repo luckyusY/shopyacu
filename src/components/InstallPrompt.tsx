@@ -1,8 +1,8 @@
 "use client";
 
-import { AnimatePresence, m, useReducedMotion } from "framer-motion";
-import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { CloseIcon } from "@/components/icons";
+import { useVisitor } from "@/lib/shop-state";
 
 type BeforeInstallPromptEvent = Event & {
   prompt: () => Promise<void>;
@@ -10,111 +10,50 @@ type BeforeInstallPromptEvent = Event & {
 };
 
 const DISMISS_KEY = "shopyacu-install-dismissed";
-const DISMISS_DAYS = 14;
+const DISMISS_MS = 30 * 24 * 60 * 60 * 1000;
 
-function recentlyDismissed(): boolean {
-  if (typeof window === "undefined") return true;
-  const raw = window.localStorage.getItem(DISMISS_KEY);
-  if (!raw) return false;
-  const when = Number(raw);
-  if (Number.isNaN(when)) return false;
-  return Date.now() - when < DISMISS_DAYS * 24 * 60 * 60 * 1000;
-}
-
+/** Offers the home-screen icon to people who come back, never on a first visit. */
 export function InstallPrompt() {
-  const [visible, setVisible] = useState(false);
-  const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(null);
-  const [iosHint, setIosHint] = useState(false);
-  const reduceMotion = useReducedMotion();
-  const pathname = usePathname();
+  const { visits } = useVisitor();
+  const [offer, setOffer] = useState<BeforeInstallPromptEvent | "ios" | null>(null);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    const standalone =
-      window.matchMedia("(display-mode: standalone)").matches ||
-      (window.navigator as Navigator & { standalone?: boolean }).standalone === true;
-    if (standalone || recentlyDismissed()) return;
+    const installed = window.matchMedia("(display-mode: standalone)").matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
+    const dismissed = Date.now() - Number(window.localStorage.getItem(DISMISS_KEY) ?? 0) < DISMISS_MS;
+    if (visits < 2 || installed || dismissed) return;
 
     const onPrompt = (event: Event) => {
       event.preventDefault();
-      setDeferred(event as BeforeInstallPromptEvent);
-      setVisible(true);
+      setOffer(event as BeforeInstallPromptEvent);
     };
     window.addEventListener("beforeinstallprompt", onPrompt);
-
-    // iOS Safari never fires beforeinstallprompt; offer manual guidance.
-    const ua = window.navigator.userAgent;
-    const isIos = /iphone|ipad|ipod/i.test(ua) && !/crios|fxios/i.test(ua);
-    let iosTimer = 0;
-    if (isIos) {
-      iosTimer = window.setTimeout(() => {
-        setIosHint(true);
-        setVisible(true);
-      }, 14000);
-    }
+    // iPhones never send that event, so show the two steps instead.
+    const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent) && !/crios|fxios/i.test(navigator.userAgent);
+    const timer = isIos ? window.setTimeout(() => setOffer("ios"), 20000) : undefined;
 
     return () => {
       window.removeEventListener("beforeinstallprompt", onPrompt);
-      window.clearTimeout(iosTimer);
+      window.clearTimeout(timer);
     };
-  }, []);
+  }, [visits]);
 
   function dismiss() {
-    setVisible(false);
-    if (typeof window !== "undefined") window.localStorage.setItem(DISMISS_KEY, String(Date.now()));
+    setOffer(null);
+    window.localStorage.setItem(DISMISS_KEY, String(Date.now()));
   }
 
-  async function install() {
-    if (!deferred) return;
-    await deferred.prompt();
-    await deferred.userChoice;
-    setDeferred(null);
-    dismiss();
-  }
-
-  if (pathname?.startsWith("/admin")) return null;
+  if (!offer) return null;
 
   return (
-    <AnimatePresence>
-      {visible ? (
-        <m.div
-          key="install"
-          initial={reduceMotion ? false : { opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 24 }}
-          transition={{ duration: 0.22, ease: "easeOut" }}
-          className="fixed inset-x-3 bottom-20 z-40 mx-auto max-w-md rounded-2xl border border-ink/10 bg-white p-3.5 shadow-2xl sm:hidden"
-          role="dialog"
-          aria-label="Install Shopyacu app"
-        >
-          <div className="flex items-center gap-3">
-            <span className="grid h-11 w-11 flex-none place-items-center rounded-xl bg-ink font-display text-xl font-bold text-accent">S</span>
-            <div className="min-w-0 flex-1">
-              <p className="text-sm font-bold leading-tight text-ink">Add Shopyacu to your home screen</p>
-              <p className="mt-0.5 text-xs font-medium leading-snug text-muted">
-                {iosHint ? "Tap Share, then “Add to Home Screen” for discount alerts." : "Get future discounts and faster reordering."}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={dismiss}
-              aria-label="Dismiss"
-              className="grid h-8 w-8 flex-none place-items-center rounded-full bg-ink/5 text-lg leading-none text-ink/50 transition hover:bg-ink/10"
-            >
-              &times;
-            </button>
-          </div>
-          {!iosHint ? (
-            <button
-              type="button"
-              onClick={install}
-              className="mt-3 min-h-11 w-full rounded-xl bg-accent text-sm font-black text-ink transition hover:bg-accent/90 active:scale-[0.99]"
-            >
-              Install app
-            </button>
-          ) : null}
-        </m.div>
-      ) : null}
-    </AnimatePresence>
+    <aside aria-label="Add Shopyacu to your phone" className="rise fixed inset-x-3 bottom-20 z-40 flex items-center gap-3 rounded-2xl bg-ink p-3 pl-4 text-white shadow-2xl md:hidden">
+      <p className="min-w-0 flex-1 text-sm leading-snug">
+        <strong className="block font-display text-base">Keep the shop on your phone</strong>
+        {offer === "ios" ? "Tap Share, then “Add to Home Screen”." : "One tap opens it, like an app."}
+      </p>
+      {offer === "ios" ? null : (
+        <button type="button" onClick={() => void offer.prompt().then(() => offer.userChoice).finally(dismiss)} className="min-h-11 rounded-full bg-accent px-4 text-sm font-bold text-ink">Add it</button>
+      )}
+      <button type="button" onClick={dismiss} aria-label="Not now" className="grid h-11 w-11 flex-none place-items-center rounded-full hover:bg-white/10"><CloseIcon className="h-5 w-5" /></button>
+    </aside>
   );
 }

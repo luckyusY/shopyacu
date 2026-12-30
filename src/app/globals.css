@@ -1,13 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  /* Jumia-style palette: orange brand, neutral gray page, white cards. */
-  --paper: #f1f2f4;
-  --surface: #f6f7f9;
-  --ink: #1f2128;
-  --accent: #f68b1e;
-  --muted: #6b7280;
-  --line: rgba(31, 33, 40, 0.1);
+  /* From the logo: orange, ink and leaf. The page is the pale green of
+     morning mist over the hills, so white product photos stand out on it. */
+  --paper: #f2f5f0;
+  --surface: #e7ece3;
+  --ink: #2b2d31;
+  --accent: #ff6600;
+  --accent-deep: #b84500;
+  --leaf: #75bd3a;
+  --leaf-deep: #3a7012;
+  --whatsapp: #25d366;
+  --muted: #5b616a;
 
   --background: var(--paper);
   --foreground: var(--ink);
@@ -20,16 +24,19 @@
   --color-surface: var(--surface);
   --color-ink: var(--ink);
   --color-accent: var(--accent);
+  --color-accent-deep: var(--accent-deep);
+  --color-leaf: var(--leaf);
+  --color-leaf-deep: var(--leaf-deep);
+  --color-whatsapp: var(--whatsapp);
   --color-muted: var(--muted);
-  --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-display), "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, monospace;
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-instrument), ui-sans-serif, sans-serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: "Geist", "Geist Fallback", Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
 }
 
 h1,
@@ -37,11 +44,18 @@ h2,
 h3,
 .font-display {
   font-family: var(--font-display);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+/* The page behind an open cart, search or menu stays where it is. */
+html:has(dialog[open]) {
+  overflow: hidden;
 }
 
 button,
@@ -49,62 +63,160 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 
-:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
+button {
+  cursor: pointer;
 }
 
-.product-swiper {
-  --swiper-navigation-size: 16px;
-  --swiper-navigation-color: #111114;
-  --swiper-pagination-color: #111114;
-  --swiper-pagination-bullet-inactive-color: rgba(17, 17, 20, 0.35);
-  --swiper-pagination-bullet-inactive-opacity: 1;
-}
-
-.product-swiper .swiper-button-prev,
-.product-swiper .swiper-button-next {
-  width: 34px;
-  height: 34px;
-  border-radius: 999px;
-  background: var(--accent);
-  color: #111114;
-  opacity: 0;
-  transition: opacity 180ms ease, transform 180ms ease;
-}
-
-.product-swiper:hover .swiper-button-prev,
-.product-swiper:hover .swiper-button-next,
-.product-swiper:focus-within .swiper-button-prev,
-.product-swiper:focus-within .swiper-button-next {
-  opacity: 1;
-}
-
-.product-swiper .swiper-button-prev:hover,
-.product-swiper .swiper-button-next:hover {
-  transform: scale(1.08);
-}
-
-.product-swiper .swiper-pagination-bullet {
-  width: 7px;
-  height: 7px;
-  transition: width 180ms ease;
-}
-
-.product-swiper .swiper-pagination-bullet-active {
-  width: 18px;
-  border-radius: 999px;
-}
-
-/* Gentle attention glow on the primary WhatsApp CTA. */
-@keyframes ctaGlow {
-  0%,
-  100% {
-    box-shadow: 0 10px 24px -8px rgba(37, 211, 102, 0.55);
+/* In the base layer, so a component can draw its own instead. */
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 2px;
   }
-  50% {
-    box-shadow: 0 12px 30px -4px rgba(37, 211, 102, 0.9);
-  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Imigongo: the raised zigzags and diamonds painted on walls in eastern Rwanda. */
+.imigongo {
+  height: 1.5rem;
+  background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32'%3E%3Cg fill='none' stroke='%23fff' stroke-width='3'%3E%3Cpath d='M-2 34 16 6l16 28L48 6l18 28'/%3E%3Cpath d='M6 34 16 18l10 16M38 34l10-16 10 16'/%3E%3C/g%3E%3Cpath d='M0-11 11 8 0 27-11 8ZM32-11 43 8 32 27 21 8ZM64-11 75 8 64 27 53 8Z' fill='%23ff6600' transform='translate(0 -6) scale(1 .82)'/%3E%3C/svg%3E") center / 48px 24px repeat-x;
+}
+
+/* The bag on the cover says the short answer. */
+.speech::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% - 1px);
+  left: 24%;
+  width: 2.4rem;
+  height: 1.05rem;
+  background: #fff;
+  clip-path: polygon(0 100%, 42% 0, 100% 100%);
+}
+
+/* ---- The logo and the bag ------------------------------------------------ */
+.bag-pop,
+.bag-blink {
+  transform-box: fill-box;
+}
+
+.bag-pop {
+  transform-origin: 50% 100%;
+  animation: bag-pop 700ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+
+.bag-blink {
+  transform-origin: center;
+  animation: bag-blink 5.2s 1.4s infinite;
+}
+
+.logo-sky {
+  animation: fade-in 900ms 250ms both;
+}
+
+.bag-sway {
+  transform-origin: 452px 340px;
+  animation: bag-sway 3.8s ease-in-out infinite;
+}
+
+.bag-breathe {
+  transform-origin: 452px 300px;
+  animation: bag-breathe 4.4s ease-in-out infinite;
+}
+
+.bag-wave {
+  transform-origin: 370px 222px;
+  animation: bag-wave 4.8s 700ms ease-in-out infinite;
+}
+
+.bag-jump {
+  animation: bag-jump 620ms cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+@keyframes bag-pop {
+  0% { transform: translateY(-30%) scale(0.3) rotate(-16deg); opacity: 0; }
+  60% { transform: scale(1.12) rotate(4deg); opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}
+
+@keyframes bag-blink {
+  0%, 95%, 100% { transform: scaleY(1); }
+  97.5% { transform: scaleY(0.08); }
+}
+
+@keyframes bag-sway {
+  0%, 100% { transform: rotate(-1.6deg); }
+  50% { transform: rotate(2deg) translateY(-4px); }
+}
+
+@keyframes bag-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02, 0.975); }
+}
+
+@keyframes bag-wave {
+  0%, 38%, 100% { transform: rotate(0); }
+  8%, 24% { transform: rotate(15deg); }
+  16%, 31% { transform: rotate(-9deg); }
+}
+
+@keyframes bag-jump {
+  0%, 100% { transform: none; }
+  25% { transform: scale(1.05, 0.93); }
+  55% { transform: translateY(-9%) scale(0.98, 1.04) rotate(3deg); }
+}
+
+/* ---- Small movements used around the shop -------------------------------- */
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+}
+
+.rise {
+  animation: rise 600ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes sheet-right {
+  from { transform: translateX(100%); }
+}
+
+@keyframes sheet-up {
+  from { transform: translateY(100%); }
+}
+
+@keyframes sheet-down {
+  from { transform: translateY(-24px); opacity: 0; }
+}
+
+@keyframes bump {
+  40% { transform: scale(1.35); }
+}
+
+@keyframes toast {
+  0% { opacity: 0; transform: translateY(12px) scale(0.96); }
+  8%, 88% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(6px); visibility: hidden; }
+}
+
+@keyframes page-loading {
+  0% { transform: scaleX(0); }
+  40% { transform: scaleX(0.6); }
+  100% { transform: scaleX(0.94); }
+}
+
+dialog::backdrop {
+  background: rgb(28 30 33 / 0.55);
+  animation: fade-in 200ms both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -114,10 +226,417 @@ a {
 
   *,
   *::before,
-  *::after {
+  *::after,
+  ::backdrop {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+
+  .toast {
+    animation-duration: 2.6s !important;
+  }
+}
+
+/* ---- Longer texts: product details and answers ----------------------------- */
+@layer components {
+  .words {
+    font-size: 1.08rem;
+    line-height: 1.75;
+  }
+
+  .words > * + * {
+    margin-top: 1.1em;
+  }
+
+  .words > :is(h2, h3) {
+    font-family: var(--font-display);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .words > h2 {
+    margin-top: 1.9em;
+    font-size: 1.7rem;
+  }
+
+  .words > h3 {
+    margin-top: 1.7em;
+    font-size: 1.3rem;
+  }
+
+  .words :is(ul, ol) {
+    padding-left: 1.4em;
+  }
+
+  .words ul {
+    list-style: disc;
+  }
+
+  .words ol {
+    list-style: decimal;
+  }
+
+  .words li + li {
+    margin-top: 0.45em;
+  }
+
+  .words li::marker {
+    color: var(--accent-deep);
+    font-weight: 700;
+  }
+
+  .words a {
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .words blockquote {
+    border-radius: 1.5rem;
+    background: #fff;
+    padding: 1.25rem 1.5rem;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .words .table-scroll {
+    overflow-x: auto;
+    border-radius: 1.5rem;
+    background: #fff;
+  }
+
+  .words table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .words :is(td, th) {
+    padding: 0.85rem 1.1rem;
+    vertical-align: top;
+  }
+
+  .words tbody tr {
+    border-top: 1px solid rgb(43 45 49 / 0.12);
+  }
+
+  .words thead + tbody tr:first-child {
+    border-top-width: 2px;
+  }
+
+  /* On a phone: narrow columns for numbers, and a card for each row of sentences. */
+  @media (max-width: 40rem) {
+    .words tr > * {
+      padding-inline: 0.5rem;
+    }
+
+    .words tr > :first-child {
+      padding-left: 1.1rem;
+    }
+
+    .words .table-cards thead {
+      display: none;
+    }
+
+    .words .table-cards :is(table, tbody, tr, th, td) {
+      display: block;
+      padding: 0;
+    }
+
+    .words .table-cards tr {
+      padding: 1rem 1.25rem 1.15rem;
+    }
+
+    .words .table-cards tr:first-child {
+      border-top: 0;
+    }
+
+    .words .table-cards th {
+      font-size: 1.08rem;
+      line-height: 1.35;
+    }
+
+    .words .table-cards td {
+      margin-top: 0.6rem;
+    }
+
+    .words .table-cards td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 0.85rem;
+      line-height: 1.3;
+      color: var(--accent-deep);
+      font-weight: 700;
+    }
+  }
+
+  .words thead th {
+    font-family: var(--font-display);
+    line-height: 1.2;
+  }
+
+  @media (min-width: 40rem) {
+    .words > h2 {
+      font-size: 2rem;
+    }
+
+    .words td {
+      min-width: 7rem;
+    }
+  }
+}
+
+/* ---- The homepage scene: one set of colours for each part of the day ------ */
+.hero {
+  --sky-1: #7cc7f2;
+  --sky-2: #e4f5fb;
+  --hill-1: #a8d0c0;
+  --hill-2: #83b98a;
+  --hill-3: #5d9e55;
+  --hill-4: #3f7f3a;
+  --terrace: #79b56a;
+  --tree: #2f6630;
+  --wall: #fbf3e4;
+  --window: #6f7f8c;
+  --dome: #e9edf0;
+  --dome-1: #c7d0d8;
+  --dome-2: #c7d0d8;
+  --dome-3: #c7d0d8;
+  --road: #b9683c;
+  --road-line: #e3a67f;
+  --sun: #ffd23f;
+  color: var(--ink);
+  background: linear-gradient(var(--sky-1), var(--sky-2) 78%);
+}
+
+.hero[data-sky="dawn"] {
+  --sky-1: #ffc7a0;
+  --sky-2: #fff3dc;
+  --hill-1: #d9c9b3;
+  --hill-2: #a9b78f;
+  --hill-3: #76985f;
+  --hill-4: #4d7a43;
+  --terrace: #92b078;
+  --sun: #ff9a3d;
+}
+
+.hero[data-sky="dusk"] {
+  --sky-1: #3d3566;
+  --sky-2: #ff9b5e;
+  --hill-1: #a2647a;
+  --hill-2: #6d5a6d;
+  --hill-3: #47584f;
+  --hill-4: #2f4638;
+  --terrace: #5f7162;
+  --tree: #22382b;
+  --wall: #d8bfae;
+  --window: #ffd66b;
+  --dome: #51506b;
+  --dome-1: #20a8dd;
+  --dome-2: #fad201;
+  --dome-3: #35a06a;
+  --road: #6e4334;
+  --road-line: #a8694e;
+  --sun: #ffb347;
+  color: #fff;
+}
+
+.hero[data-sky="night"] {
+  --sky-1: #0d1733;
+  --sky-2: #34497c;
+  --hill-1: #2c4069;
+  --hill-2: #223653;
+  --hill-3: #1b2f40;
+  --hill-4: #142530;
+  --terrace: #2a4353;
+  --tree: #0e1c24;
+  --wall: #55647a;
+  --window: #ffd66b;
+  --dome: #2b3a5e;
+  --dome-1: #20a8dd;
+  --dome-2: #fad201;
+  --dome-3: #35a06a;
+  --road: #2d2a33;
+  --road-line: #5d5866;
+  --sun: #f6f1d5;
+  --limb: #9aa9cf;
+  color: #fff;
+}
+
+.hero[data-sky="quiet"] {
+  --sky-1: #565b63;
+  --sky-2: #aeb3b9;
+  --hill-1: #989da4;
+  --hill-2: #80868d;
+  --hill-3: #686d74;
+  --hill-4: #51565d;
+  --terrace: #7c8189;
+  --tree: #3f444a;
+  --wall: #c9cdd2;
+  --window: #7c8189;
+  --dome: #a4a9af;
+  --dome-1: #8d9299;
+  --dome-2: #8d9299;
+  --dome-3: #8d9299;
+  --road: #474b51;
+  --road-line: #6d7279;
+  color: #fff;
+}
+
+.hero[data-sky="quiet"] svg [fill^="#"] {
+  filter: grayscale(1);
+}
+
+/* On a phone the sun looks in from the corner, away from the words. */
+.sun {
+  position: absolute;
+  top: -1.4rem;
+  right: -1.4rem;
+  width: 4.5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--sun);
+  box-shadow: 0 0 0 clamp(0.7rem, 1.6vw, 1.5rem) color-mix(in srgb, var(--sun) 28%, transparent);
+}
+
+.hero[data-sky="night"] .sun {
+  top: 9.4rem;
+  right: 1.1rem;
+  width: 2.6rem;
+}
+
+@media (min-width: 48rem) {
+  .sun,
+  .hero[data-sky="night"] .sun {
+    top: 3.2rem;
+    right: 9%;
+    width: 7vw;
+    max-width: 6.5rem;
+  }
+}
+
+/* It rises and sets behind the dome, whatever the width of the screen. */
+.hero[data-sky="dawn"] .sun,
+.hero[data-sky="dusk"] .sun {
+  top: auto;
+  right: auto;
+  bottom: calc(max(19rem, 23.5vw) * 0.6);
+  left: 60%;
+  width: 9rem;
+  max-width: none;
+  transform: translateX(-50%);
+}
+
+@media (min-width: 48rem) {
+  .hero[data-sky="dawn"] .sun,
+  .hero[data-sky="dusk"] .sun {
+    left: 53%;
+    width: clamp(8.5rem, 12vw, 12rem);
+  }
+}
+
+/* The night's moon is the same disc with a bite taken out. */
+.hero[data-sky="night"] .sun {
+  background: radial-gradient(circle at 26% 34%, transparent 46%, var(--sun) 47%);
+  box-shadow: none;
+}
+
+.star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fff;
+  animation: twinkle 3.6s ease-in-out infinite;
+}
+
+.cloud {
+  position: absolute;
+  left: 0;
+  width: 9rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  background: #fff;
+  animation: drift 100s linear infinite;
+}
+
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: inherit;
+}
+
+.cloud::before {
+  left: 1.5rem;
+  bottom: 0.7rem;
+  width: 3.4rem;
+  height: 3.4rem;
+}
+
+.cloud::after {
+  right: 1.6rem;
+  bottom: 0.9rem;
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.hero[data-sky="dusk"] .cloud,
+.hero[data-sky="dawn"] .cloud {
+  --cloud: 0.4;
+}
+
+.bubble {
+  position: relative;
+  animation: rise 380ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.bubble::after {
+  content: "";
+  position: absolute;
+  right: 1.4rem;
+  bottom: -0.65rem;
+  width: 1.4rem;
+  height: 1.4rem;
+  background: inherit;
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+.moto {
+  animation: ride 24s 1.5s linear infinite both;
+}
+
+.moto-wheel {
+  animation: spin 700ms linear infinite;
+}
+
+@keyframes ride {
+  0% { transform: translateX(-10rem); }
+  60%, 100% { transform: translateX(calc(100vw + 2rem)); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Clouds keep to the open sky beside the heading. */
+@keyframes drift {
+  0% { transform: translateX(55vw); opacity: 0; }
+  12%, 85% { opacity: var(--cloud, 0.8); }
+  100% { transform: translateX(100vw); opacity: 0; }
+}
+
+@keyframes twinkle {
+  50% { opacity: 0.25; }
 }

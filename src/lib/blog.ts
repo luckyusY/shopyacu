@@ -7,15 +7,21 @@
 // renders consistently, stays type-safe, and lets us emit rich Article + FAQ
 // JSON-LD without adding a markdown dependency.
 
+import type { CoverArt } from "@/components/brand/Cover";
+import { kigaliTime } from "@/lib/kigali";
+
+/** Text in "p", lists, quotes and tables may use **bold** and [links](/courses). */
 export type BlogSection =
   | { type: "p"; text: string }
   | { type: "h2"; text: string }
   | { type: "h3"; text: string }
   | { type: "ul"; items: string[] }
   | { type: "ol"; items: string[] }
-  | { type: "quote"; text: string };
+  | { type: "quote"; text: string }
+  | { type: "table"; head: string[]; rows: string[][] };
 
 export type BlogFaq = { q: string; a: string };
+export type BlogSource = { name: string; url: string };
 
 export type BlogPost = {
   slug: string;
@@ -27,9 +33,16 @@ export type BlogPost = {
   keywords: string[];
   tag: string;
   author: string;
-  publishedAt: string; // ISO date
+  /** ISO date. A date in the future keeps the post hidden until that day. */
+  publishedAt: string;
   updatedAt: string; // ISO date
   heroImage: string;
+  /** A drawing of the bag, used instead of the photo. */
+  cover?: CoverArt;
+  /** The question answered in two or three sentences, shown first. */
+  answer?: string;
+  /** Where the facts were checked. */
+  sources?: BlogSource[];
   /** Marketplace category slugs this article should link to. */
   relatedCategorySlugs: string[];
   /** Product slugs to feature inline as "shop this" picks. */
@@ -45,8 +58,8 @@ const AUTHOR = "The Shopyacu Team";
 export const blogPosts: BlogPost[] = [
   {
     slug: "best-home-kitchen-products-kigali",
-    title: "Best Home & Kitchen Products to Buy in Kigali (2026 Guide)",
-    metaTitle: "Best Home & Kitchen Products in Kigali (2026)",
+    title: "Best Home & Kitchen Products to Buy in Kigali",
+    metaTitle: "Best Home & Kitchen Products in Kigali",
     description:
       "A practical buyer's guide to the best home and kitchen products in Kigali — air fryers, blenders, storage racks, and more, with real prices and WhatsApp pay-on-delivery.",
     excerpt:
@@ -61,7 +74,7 @@ export const blogPosts: BlogPost[] = [
     tag: "Buying Guide",
     author: AUTHOR,
     publishedAt: "2026-01-12",
-    updatedAt: "2026-06-01",
+    updatedAt: "2026-12-30",
     heroImage: "/products/silver-crest-air-fryer-box-1.jpg",
     relatedCategorySlugs: ["home", "home-appliances", "storage-racks"],
     featuredProductSlugs: [
@@ -72,7 +85,7 @@ export const blogPosts: BlogPost[] = [
     sections: [
       {
         type: "p",
-        text: "Setting up a home in Kigali — whether it is a first apartment in Kimironko, a family house in Kicukiro, or a rental in Nyamirambo — usually starts with the same shopping list: something to cook with, somewhere to store things, and a few appliances that make daily life easier. This guide walks through the home and kitchen products that give you the most value for your money in 2026, with honest notes on what each one is actually good for.",
+        text: "Setting up a home in Kigali — whether it is a first apartment in Kimironko, a family house in Kicukiro, or a rental in Nyamirambo — usually starts with the same shopping list: something to cook with, somewhere to store things, and a few appliances that make daily life easier. This guide walks through the home and kitchen products that give you the most value for your money, with honest notes on what each one is actually good for.",
       },
       { type: "h2", text: "Kitchen appliances that earn their counter space" },
       {
@@ -105,7 +118,7 @@ export const blogPosts: BlogPost[] = [
       { type: "h2", text: "How much should you budget?" },
       {
         type: "p",
-        text: "Prices move with the exchange rate and shipping, but as a rough 2026 guide: a quality blender lands around 75,000 RWF, a large air fryer around 98,000 RWF, and most storage racks sit between 26,000 and 45,000 RWF. Smaller helpers like kettles and sandwich makers are typically under 40,000 RWF.",
+        text: "Prices move with shipping and the exchange rate. Today our 8-in-1 blender costs {price:multifunction-8-in-1-blender}, the 2,400 watt air fryer {price:silver-crest-air-fryer-2400-watts}, the clothes rack {price:double-pole-telescopic-clothes-rack} and the shoe rack {price:stainless-steel-shoes-rack}. For kettles and sandwich makers, ask us on WhatsApp, because the price depends on the model in stock.",
       },
       {
         type: "quote",
@@ -149,7 +162,7 @@ export const blogPosts: BlogPost[] = [
     tag: "Buying Guide",
     author: AUTHOR,
     publishedAt: "2026-02-03",
-    updatedAt: "2026-05-20",
+    updatedAt: "2026-12-30",
     heroImage: "/products/silver-crest-air-fryer-box-1.jpg",
     relatedCategorySlugs: ["home-appliances", "home"],
     featuredProductSlugs: [
@@ -188,7 +201,7 @@ export const blogPosts: BlogPost[] = [
       { type: "h2", text: "How much does an air fryer cost in Kigali?" },
       {
         type: "p",
-        text: "As a 2026 guide, a large 2400W air fryer is around 98,000 RWF, while bigger 8L units vary by stock and model. Because prices shift with shipping and the exchange rate, the best move is to message us on WhatsApp for the current price and available colours before you decide.",
+        text: "Our big 2,400 watt air fryer costs {price:silver-crest-air-fryer-2400-watts} today. The price of the 8 litre one depends on the model in stock, so message us on WhatsApp for the price and the colours before you decide.",
       },
       {
         type: "quote",
@@ -198,7 +211,7 @@ export const blogPosts: BlogPost[] = [
     faqs: [
       {
         q: "How much is an air fryer in Kigali?",
-        a: "As a 2026 guide, large air fryers start around 98,000 RWF, but prices change with stock and the exchange rate. Message Shopyacu on WhatsApp for today's price.",
+        a: "Our big 2,400 watt air fryer costs {price:silver-crest-air-fryer-2400-watts} today. Prices change with stock and the exchange rate, so message us on WhatsApp if you want to be sure.",
       },
       {
         q: "Which air fryer size is best for a family?",
@@ -300,7 +313,7 @@ export const blogPosts: BlogPost[] = [
     tag: "Fitness",
     author: AUTHOR,
     publishedAt: "2026-03-08",
-    updatedAt: "2026-05-28",
+    updatedAt: "2026-12-30",
     heroImage: "/products/product-08.jpg",
     relatedCategorySlugs: ["home"],
     featuredProductSlugs: [
@@ -341,13 +354,13 @@ export const blogPosts: BlogPost[] = [
       { type: "h2", text: "What it costs to get started" },
       {
         type: "p",
-        text: "As a 2026 guide, a resistance band set is around 28,000 RWF, ab wheels around 26,000 RWF, a smart scale around 42,000 RWF, and a mini stepper around 65,000 RWF. You can start with bands alone and add pieces over time.",
+        text: "Today a resistance band set costs {price:resistance-band-set}, ab wheels {price:abdominal-wheels}, a smart scale {price:smart-body-weight-composition-analyzer} and a mini stepper {price:mini-stepper}. You can start with the bands alone and add pieces over time.",
       },
     ],
     faqs: [
       {
         q: "What's the cheapest way to start a home gym in Rwanda?",
-        a: "A resistance band set is the most affordable starting point — it covers full-body strength training for around 28,000 RWF and stores in a drawer.",
+        a: "A resistance band set is the most affordable starting point — it covers full-body strength training for {price:resistance-band-set} and stores in a drawer.",
       },
       {
         q: "Where can I buy fitness equipment in Kigali?",
@@ -639,7 +652,9 @@ export function slugifyBlog(value: string) {
     .slice(0, 80);
 }
 
-const ALLOWED_SECTION_TYPES = new Set(["p", "h2", "h3", "ul", "ol", "quote"]);
+const ALLOWED_SECTION_TYPES = new Set(["p", "h2", "h3", "ul", "ol", "quote", "table"]);
+
+const cells = (row: unknown) => (Array.isArray(row) ? row.map((cell) => String(cell).trim()) : []);
 
 function normalizeSections(input: unknown): BlogSection[] {
   if (!Array.isArray(input)) return [];
@@ -650,7 +665,11 @@ function normalizeSections(input: unknown): BlogSection[] {
     const type = (raw as { type?: string }).type;
     if (!type || !ALLOWED_SECTION_TYPES.has(type)) continue;
 
-    if (type === "ul" || type === "ol") {
+    if (type === "table") {
+      const { head, rows } = raw as { head?: unknown; rows?: unknown };
+      const body = Array.isArray(rows) ? rows.map(cells).filter((row) => row.length) : [];
+      if (body.length) sections.push({ type, head: cells(head), rows: body });
+    } else if (type === "ul" || type === "ol") {
       const items = Array.isArray((raw as { items?: unknown }).items)
         ? ((raw as { items: unknown[] }).items.map((i) => String(i).trim()).filter(Boolean))
         : [];
@@ -685,6 +704,14 @@ function normalizeFaqs(input: unknown): BlogFaq[] {
     .slice(0, 12);
 }
 
+function normalizeSources(input: unknown): BlogSource[] {
+  if (!Array.isArray(input)) return [];
+  return input
+    .map((raw) => ({ name: String((raw as { name?: unknown })?.name ?? "").trim(), url: String((raw as { url?: unknown })?.url ?? "").trim() }))
+    .filter(({ name, url }) => name && /^https?:\/\//.test(url))
+    .slice(0, 12);
+}
+
 function isoDate(value: unknown, fallback: string) {
   if (typeof value === "string" || value instanceof Date) {
     const date = new Date(value);
@@ -706,11 +733,12 @@ export function normalizeBlogPost(input: Partial<BlogPost> & Record<string, unkn
   const slug = slugifyBlog(String(input.slug ?? "") || title);
   if (!slug) return null;
 
-  const today = new Date().toISOString().slice(0, 10);
-  const publishedAt = isoDate(input.publishedAt, today);
+  const publishedAt = isoDate(input.publishedAt, kigaliTime().key);
   const description = String(input.description ?? "").trim().slice(0, 320) ||
     `${title} — a Shopyacu shopping guide for Kigali and Rwanda.`;
   const excerpt = String(input.excerpt ?? "").trim().slice(0, 320) || description.slice(0, 160);
+  const answer = String(input.answer ?? "").trim();
+  const sources = normalizeSources(input.sources);
 
   return {
     slug,
@@ -728,8 +756,19 @@ export function normalizeBlogPost(input: Partial<BlogPost> & Record<string, unkn
     featuredProductSlugs: normalizeStringArray(input.featuredProductSlugs, 8),
     sections,
     faqs: normalizeFaqs(input.faqs),
+    ...(answer ? { answer } : {}),
+    ...(sources.length ? { sources } : {}),
   };
 }
+
+/** A post waits until its day starts in Kigali. */
+export const isLive = (post: Pick<BlogPost, "publishedAt">, today = kigaliTime().key) => post.publishedAt.slice(0, 10) <= today;
+
+/** The picture on the page and on cards: a drawing when there is one, otherwise the photo. */
+export const postPicture = (post: BlogPost) => (post.cover ? `/blog/${post.slug}/cover.svg` : post.heroImage);
+
+/** The picture people see when the link is shared. */
+export const sharePicture = (post: Pick<BlogPost, "slug">) => `/blog/${post.slug}/share.png`;
 
 export function sortPostsByDate(posts: BlogPost[]) {
   return [...posts].sort(
@@ -739,15 +778,15 @@ export function sortPostsByDate(posts: BlogPost[]) {
 
 const WORDS_PER_MINUTE = 220;
 
-export function readingTimeMinutes(post: BlogPost) {
-  const words = post.sections.reduce((total, section) => {
-    if (section.type === "ul" || section.type === "ol") {
-      return total + section.items.join(" ").split(/\s+/).length;
-    }
-    return total + section.text.split(/\s+/).length;
-  }, 0);
-  return Math.max(2, Math.round(words / WORDS_PER_MINUTE));
+export function sectionText(section: BlogSection) {
+  if ("text" in section) return section.text;
+  if ("items" in section) return section.items.join(" ");
+  return [section.head, ...section.rows].flat().join(" ");
 }
+
+export const wordCount = (post: Pick<BlogPost, "sections">) => post.sections.map(sectionText).join(" ").split(/\s+/).filter(Boolean).length;
+
+export const readingTimeMinutes = (post: BlogPost) => Math.max(2, Math.round(wordCount(post) / WORDS_PER_MINUTE));
 
 /** Pure related-posts ranking over a provided list (DB- or bundle-backed). */
 export function getRelatedPostsFrom(posts: BlogPost[], slug: string, limit = 3) {
